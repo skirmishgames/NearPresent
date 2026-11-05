@@ -2250,17 +2250,28 @@ window.NEARPRESENT_RULES_INDEX = {
     var load = loadoutFor(state, u.id, i);
     var mods = D.modules.filter(function (m) { return m.chassis === u.chassis; });
     var probs = loadoutProblems(u.chassis, load);
-    var hasUp = loadoutModules(load).some(function (x) { return x.m.extraBackpack; });
+    var canDouble = mods.some(function (m) { return m.extraBackpack; });
     var selects = ch.slots.map(function (sl) {
       var picks = (load[sl.id] || []).slice();
-      var boxes = (sl.id === 'backpack' && (hasUp || picks.length > 1)) ? 2 : 1;
+      // A chassis with an extra-backpack module (Up-Armor) always shows two backpack boxes.
+      // The second box offers only that module until one is equipped, then any backpack module.
+      var boxes = (sl.id === 'backpack' && (canDouble || picks.length > 1)) ? 2 : 1;
       var out = '';
       for (var k = 0; k < boxes; k++) {
         var cur = picks[k] || '';
-        var options = mods.filter(function (m) { return m.slots.indexOf(sl.id) !== -1; });
+        var others = picks.filter(function (_, n) { return n !== k; });
+        var otherHasUp = others.some(function (id) { return MODULES[id] && MODULES[id].extraBackpack; });
+        var options = mods.filter(function (m) {
+          if (m.slots.indexOf(sl.id) === -1) return false;
+          if (boxes < 2) return true;
+          if (m.id === cur) return true;
+          if (otherHasUp) return !m.extraBackpack;
+          return k === 0 || !!m.extraBackpack;
+        });
+        var emptyLabel = (k === 1 && !otherHasUp && !(cur && MODULES[cur] && MODULES[cur].extraBackpack)) ? 'Empty (needs Up-Armor)' : 'Empty';
         out += '<label class="slot-pick"><span class="slot-name">' + esc(sl.name) + (boxes > 1 ? ' ' + (k + 1) : '') + '</span>' +
-          '<select data-loadout="' + esc(u.id) + '|' + i + '|' + esc(sl.id) + '|' + k + '" aria-label="' + esc(u.name + ' ' + (i + 1) + ' ' + sl.name) + '">' +
-          '<option value="">Empty</option>' +
+          '<select data-loadout="' + esc(u.id) + '|' + i + '|' + esc(sl.id) + '|' + k + '" aria-label="' + esc(u.name + ' ' + (i + 1) + ' ' + sl.name + (boxes > 1 ? ' ' + (k + 1) : '')) + '">' +
+          '<option value="">' + emptyLabel + '</option>' +
           options.map(function (m) {
             return '<option value="' + esc(m.id) + '"' + (m.id === cur ? ' selected' : '') + '>' + esc(m.name) + (m.move ? ' (' + (m.move > 0 ? '+' : '') + m.move + '")' : '') + '</option>';
           }).join('') + '</select></label>';
@@ -2700,6 +2711,16 @@ window.NEARPRESENT_RULES_INDEX = {
     box.innerHTML = html;
   }
 
+  function moduleListHtml(ch) {
+    var mods = D.modules.filter(function (m) { return m.chassis === ch.id; });
+    if (!mods.length) return '';
+    var slotLabel = function (m) { return m.slots.map(function (id) { return slotName(ch, id); }).join(' or '); };
+    return '<h3 class="sheet-h">' + esc(ch.name) + ' modules</h3><dl class="ability-list">' + mods.map(function (m) {
+      var mv = m.move ? ' (' + (m.move > 0 ? '+' : '') + m.move + '" move)' : ' (no move penalty)';
+      return '<div><dt>' + esc(m.name) + '<span class="u-lim">' + esc(slotLabel(m) + mv) + '</span></dt><dd>' + esc(m.text) + '</dd></div>';
+    }).join('') + '</dl>';
+  }
+
   function statLine(u) {
     var a = u.attack;
     if (!a) return '';
@@ -2741,7 +2762,7 @@ window.NEARPRESENT_RULES_INDEX = {
         '<h3 class="sheet-h">Abilities</h3><dl class="ability-list">' + units.map(function (u) {
           return '<div><dt>' + esc(u.name) + '</dt><dd>' + (u.abilities || []).map(function (a) { return '<b>' + esc(a.name) + '.</b> ' + esc(a.text); }).join('<br>') + '</dd></div>';
         }).join('') + '</dl>' +
-        (ch ? '<h3 class="sheet-h">' + esc(ch.name) + ' chassis</h3><ul class="intro-steps-list">' + ch.stats.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' : '') +
+        (ch ? '<h3 class="sheet-h">' + esc(ch.name) + ' chassis</h3><ul class="intro-steps-list">' + ch.stats.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' + moduleListHtml(ch) : '') +
         '<button type="button" class="btn primary" data-action="build-with" data-id="' + esc(f.id) + '">Build a ' + esc(f.name) + ' force</button>' +
         '</article>';
     }).join('');
