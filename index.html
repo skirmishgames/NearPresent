@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NearPresent Force Builder</title>
+<meta name="description" content="Force builder for NearPresent. Pick a contract, choose Anchorage or Hankou, build your team and CCT load-outs, and select Intervention cards, Munitions and Emplacements.">
+<link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/icons/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<meta name="theme-color" content="#111516">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600&family=Saira+Stencil+One&display=swap">
+<link rel="stylesheet" href="css/style.css?v=0fa5cf51">
+<script>
+  // Match the device by default. Apply the saved choice before first paint so the page doesn't flash.
+  (function () {
+    var t = 'auto';
+    try { var s = localStorage.getItem('nearpresent:theme'); if (s === 'light' || s === 'dark' || s === 'auto') t = s; } catch (e) {}
+    if (t !== 'auto') document.documentElement.setAttribute('data-theme', t);
+  })();
+</script>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <img class="brand-icon" src="assets/icons/icon.svg" alt="" width="32" height="32">
+      <span class="wordmark">NearPresent</span>
+      <span class="brand-sub">Force Builder</span>
+    </div>
+    <label class="name-field" for="roster-name">
+      <span class="sr-only">Force name</span>
+      <input id="roster-name" type="text" maxlength="60" placeholder="Name this force" autocomplete="off">
+    </label>
+    <div class="top-actions">
+      <button type="button" class="btn" data-action="new-roster">New</button>
+      <button type="button" class="btn" data-action="save-roster">Save</button>
+      <button type="button" class="btn" data-action="toggle-saved" aria-expanded="false" aria-controls="saved-panel">Saved <span id="saved-count" class="count"></span></button>
+      <a class="btn switch-game" id="switch-game" href="#" rel="noopener" hidden></a>
+      <button type="button" class="btn theme-btn" data-action="cycle-theme" id="theme-btn" aria-label="Theme: match device" title="Theme: match device"></button>
+    </div>
+  </div>
+  <nav class="view-nav" aria-label="Sections">
+    <div class="view-nav-inner" role="tablist">
+      <button type="button" role="tab" class="view-tab" id="nav-build" data-action="set-view" data-id="build" aria-controls="view-build">Build</button>
+      <button type="button" role="tab" class="view-tab" id="nav-intro" data-action="set-view" data-id="intro" aria-controls="view-intro">Introduction</button>
+      <button type="button" role="tab" class="view-tab" id="nav-starters" data-action="set-view" data-id="starters" aria-controls="view-starters">Starter forces</button>
+      <button type="button" role="tab" class="view-tab" id="nav-reference" data-action="set-view" data-id="reference" aria-controls="view-reference">Quick reference</button>
+      <button type="button" role="tab" class="view-tab" id="nav-rules" data-action="set-view" data-id="rules" aria-controls="view-rules">Rules index</button>
+      <button type="button" role="tab" class="view-tab" id="nav-factions" data-action="set-view" data-id="factions" aria-controls="view-factions">Factions</button>
+      <button type="button" role="tab" class="view-tab" id="nav-about" data-action="set-view" data-id="about" aria-controls="view-about">About</button>
+    </div>
+  </nav>
+  <div id="saved-panel" class="saved-panel" hidden>
+    <div class="saved-inner">
+      <h2 class="panel-title">Saved forces</h2>
+      <ul id="saved-list" class="saved-list"></ul>
+    </div>
+  </div>
+</header>
+
+<main class="layout view" id="view-build">
+  <div class="builder">
+    <section class="step" id="step-mode" aria-labelledby="h-mode">
+      <h2 class="step-title" id="h-mode"><span class="step-num">1</span>Game type</h2>
+      <div id="mode-options" class="mode-grid" role="radiogroup" aria-label="Game type"></div>
+      <div class="points-block">
+        <span class="label" id="points-label">Ground force CP</span>
+        <div class="points-row">
+          <div id="points-options" class="presets" role="radiogroup" aria-labelledby="points-label"></div>
+          <label class="custom-points" for="custom-points">
+            <span>Custom</span>
+            <input id="custom-points" type="number" min="5" max="2000" step="5" inputmode="numeric">
+          </label>
+        </div>
+      </div>
+      <div id="extras" class="extras"></div>
+    </section>
+
+    <section class="step" id="step-faction" aria-labelledby="h-faction">
+      <h2 class="step-title" id="h-faction"><span class="step-num">2</span>Faction</h2>
+      <div id="faction-options" class="faction-grid" role="radiogroup" aria-label="Faction"></div>
+    </section>
+
+    <section class="step" id="step-team" aria-labelledby="h-team">
+      <h2 class="step-title" id="h-team"><span class="step-num">3</span>Team and CCT</h2>
+      <p id="team-note" class="hint"></p>
+      <div id="unit-list" class="unit-list"></div>
+    </section>
+
+    <section class="step" id="step-cards" aria-labelledby="h-cards">
+      <h2 class="step-title" id="h-cards"><span class="step-num">4</span>Cards and Enabler Points</h2>
+      <div class="card-controls">
+        <div class="tabs" role="tablist" aria-label="Card type">
+          <button type="button" role="tab" class="tab" id="tab-intervention" data-action="card-tab" data-id="intervention">Intervention <span class="count" id="count-intervention"></span></button>
+          <button type="button" role="tab" class="tab" id="tab-munition" data-action="card-tab" data-id="munition">Munitions <span class="count" id="count-munition"></span></button>
+          <button type="button" role="tab" class="tab" id="tab-emplacement" data-action="card-tab" data-id="emplacement">Emplacements <span class="count" id="count-emplacement"></span></button>
+        </div>
+      </div>
+      <div class="hint-row">
+        <p id="card-hint" class="hint"></p>
+        <button type="button" class="btn small-btn" id="expand-all" data-action="expand-all">Expand all</button>
+      </div>
+      <div id="card-list" class="card-grid"></div>
+    </section>
+  </div>
+
+  <aside class="summary" id="summary" aria-labelledby="h-summary">
+    <div class="sheet">
+      <div class="sheet-head">
+        <span class="sheet-kicker">Force sheet</span>
+        <span class="dtg" id="dtg"></span>
+      </div>
+      <h2 class="sheet-title" id="h-summary">Untitled force</h2>
+      <p class="sheet-meta" id="sheet-meta"></p>
+
+      <div id="budgets" class="budgets"></div>
+
+      <ul class="issues" id="issues"></ul>
+
+      <div id="sheet-units"></div>
+
+      <div id="sheet-cct"></div>
+
+      <h3 class="sheet-h">Intervention</h3>
+      <ul class="sheet-list" id="sheet-intervention"></ul>
+
+      <div id="sheet-munition-wrap" hidden>
+        <h3 class="sheet-h">Munitions</h3>
+        <ul class="sheet-list" id="sheet-munition"></ul>
+      </div>
+
+      <div id="sheet-emplacement-wrap" hidden>
+        <h3 class="sheet-h">Emplacements</h3>
+        <ul class="sheet-list" id="sheet-emplacement"></ul>
+      </div>
+
+      <div class="sheet-actions no-print">
+        <button type="button" class="btn" data-action="copy-text">Copy as text</button>
+        <button type="button" class="btn" data-action="copy-code">Copy force code</button>
+        <button type="button" class="btn" data-action="toggle-import">Paste code</button>
+        <button type="button" class="btn" data-action="share-link" data-standalone>Copy share link</button>
+        <button type="button" class="btn" data-action="export-json" data-standalone>Export file</button>
+        <label class="btn" for="import-file" data-standalone>Import file<input id="import-file" type="file" accept="application/json,.json" class="sr-only"></label>
+        <button type="button" class="btn" data-action="print" data-standalone>Print</button>
+      </div>
+      <div class="import-box no-print" id="import-box" hidden>
+        <label for="import-code" class="label">Paste a force code</label>
+        <textarea id="import-code" rows="3" spellcheck="false" placeholder="NP1.eyJ2Ijo..."></textarea>
+        <div class="import-actions">
+          <button type="button" class="btn primary" data-action="load-code">Load force</button>
+          <button type="button" class="btn" data-action="toggle-import">Cancel</button>
+        </div>
+      </div>
+    </div>
+  </aside>
+</main>
+
+<main class="view ref-view" id="view-intro" hidden>
+  <div class="ref-head">
+    <h1 class="ref-title">Introduction</h1>
+    <p class="ref-sub" id="intro-lead"></p>
+  </div>
+  <div id="intro-body"></div>
+</main>
+
+<main class="view ref-view" id="view-starters" hidden>
+  <div class="ref-head">
+    <h1 class="ref-title">Starter forces</h1>
+    <p class="ref-sub">Ready-made forces for new players: an assault and a defense for each side at 300 CP, and a 200 CP Sublevel Clearance team. Open one in the builder and change whatever you like. These are suggestions, not official lists.</p>
+  </div>
+  <div id="starter-body"></div>
+</main>
+
+<main class="view ref-view" id="view-reference" hidden>
+  <div class="ref-head">
+    <h1 class="ref-title">Quick reference</h1>
+    <p class="ref-sub">Core Book rules in plain English, in the order a turn plays.</p>
+    <label class="ref-search" for="ref-search">
+      <span class="sr-only">Find a rule</span>
+      <input id="ref-search" type="search" placeholder="Find a rule: stagger, doors, Pusher..." autocomplete="off">
+    </label>
+  </div>
+  <div id="ref-body"></div>
+</main>
+
+<main class="view ref-view" id="view-rules" hidden>
+  <div class="ref-head">
+    <h1 class="ref-title">Rules index</h1>
+    <p class="ref-sub">Find a keyword, then read the rule in the Core Book. Page numbers are the printed numbers on the pages.</p>
+    <label class="ref-search" for="rules-search">
+      <span class="sr-only">Search keywords</span>
+      <input id="rules-search" type="search" placeholder="Search a keyword: stagger, Pusher, SHORAD..." autocomplete="off">
+    </label>
+    <div class="chips" id="rules-books" role="group" aria-label="Filter by book"></div>
+    <p class="ref-sub" id="rules-count" aria-live="polite"></p>
+  </div>
+  <div id="rules-body"></div>
+</main>
+
+<main class="view ref-view" id="view-factions" hidden>
+  <div class="ref-head">
+    <h1 class="ref-title">Factions</h1>
+    <p class="ref-sub">The two contractors fighting over the storm wall, with their units and costs.</p>
+  </div>
+  <div id="faction-body"></div>
+</main>
+
+<main class="view ref-view" id="view-about" hidden>
+  <div class="ref-head">
+    <h1 class="ref-title">About this tool</h1>
+    <p class="ref-sub">A free, unofficial force builder for NearPresent, the close combat game of private military teams on storm-wrecked platforms.</p>
+  </div>
+  <div class="intro-stack">
+    <section class="ref-card intro-card" id="about-tool">
+      <header><h2>What it does</h2></header>
+      <p class="intro-p">NearPresent Force Builder helps you put together a legal force in a few minutes. Pick a game type and faction, build your team and CCT load-outs, then choose Intervention cards, Munitions and Emplacements. Save, share or print the force sheet. It runs in the browser, needs no account and keeps your forces on your own device.</p>
+      <dl><div><dt>Build</dt><dd>Pick a game type, faction, team and CCT modules, then cards and Enabler Points. The force sheet tracks CP and EP and flags anything illegal.</dd></div><div><dt>Introduction</dt><dd>A five-minute orientation for new players.</dd></div><div><dt>Starter forces</dt><dd>Ready-made forces for each faction and game type. Open one and change it.</dd></div><div><dt>Quick reference</dt><dd>The turn sequence and core rules in plain English. Searchable.</dd></div><div><dt>Rules index</dt><dd>A keyword search that points to the Core Book page.</dd></div><div><dt>Factions</dt><dd>The war, both sides and every unit.</dd></div></dl>
+      <p class="intro-p">The tool summarizes rules and points. It does not replace the rulebook. If something here disagrees with the printed book, the book wins.</p>
+    </section>
+    <section class="ref-card intro-card" id="about-game">
+      <header><h2>Get the game</h2><span class="ref-kicker">Buy it from the source</span></header>
+      <p class="intro-p">Rulebooks and models are listed on the official 28mm page. You can also find the game through the Patreon page.</p>
+      <div class="about-links">
+        <a class="about-link" href="https://www.near-present.com/28mm.html" target="_blank" rel="noopener"><b>Official site</b><span>near-present.com/28mm.html</span></a>
+        <a class="about-link" href="https://www.patreon.com/c/blackpowderredearth/posts" target="_blank" rel="noopener"><b>Patreon</b><span>patreon.com/blackpowderredearth</span></a>
+      </div>
+      <p class="intro-p">The game can also be bought on Amazon.</p>
+    </section>
+    <section class="ref-card intro-card" id="about-fine-print">
+      <header><h2>Corrections and credits</h2></header>
+      <p class="intro-p">NearPresent and all related names belong to their owners. This is a fan-made tool and only stores short summaries and numbers. If you spot a wrong cost or rule, email <a href="mailto:games@staroversky.com">games@staroversky.com</a> with a book and page reference.</p>
+    </section>
+  </div>
+</main>
+
+
+<button type="button" class="mobile-bar no-print" data-action="jump-summary" id="mobile-bar">
+  <span class="mono"><span id="mb-used">0</span> / <span id="mb-limit">0</span> CP<span id="mb-ep"></span></span>
+  <span id="mb-status"></span>
+</button>
+
+<footer class="footer">
+  <p>Unofficial fan tool for NearPresent. NearPresent and all related names and marks belong to their owners. You need the Core Book to play.</p>
+  <p id="footer-links"></p>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden>
+  <span id="toast-msg"></span>
+  <button type="button" class="toast-btn" id="toast-undo" data-action="undo" hidden>Undo</button>
+</div>
+
+<script src="data/data.js?v=62dfcd7f"></script>
+<script src="data/reference.js?v=2b17dfb0"></script>
+<script src="data/intro.js?v=fb21ab2e"></script>
+<script src="data/starters.js?v=91f059ee"></script>
+<script src="data/rules-index.js?v=3e2494c7"></script>
+<script src="js/app.js?v=8c3a0ea6"></script>
+</body>
+</html>
