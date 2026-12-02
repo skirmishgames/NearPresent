@@ -44,11 +44,15 @@ In the repository settings, open Pages, choose "Deploy from a branch", pick `mai
 
 ## Data
 
-Everything lives in `data/`. `CONTRIBUTING.md` explains each file. Corrections are welcome: open an issue with a book and page reference.
+Everything lives in `data/`. `CONTRIBUTING.md` explains each file. Corrections are welcome: email skirmishgames.app@gmail.com with a book and page reference.
 
 ## Not an official product
 
 This is a fan-made tool. NearPresent, its rules, names and artwork belong to their owners. The tool stores short summaries and numbers for quick reference. It does not reproduce the rulebook, and it is not a replacement for it. Check the printed card or book when in doubt. Faction emblems here are original simplified marks, not the official logos.
+
+## Contact
+
+Questions, bug reports or ideas: skirmishgames.app@gmail.com. Made by [Ivan](https://boardgamegeek.com/profile/slyfoxbgg).
 
 ## Licence
 

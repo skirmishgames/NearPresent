@@ -572,7 +572,7 @@
 
   function renderFooter() {
     var links = [];
-    links.push('<a href="mailto:games@staroversky.com">Contact: games@staroversky.com</a>');
+    links.push('<a href="mailto:skirmishgames.app@gmail.com">Contact: skirmishgames.app@gmail.com</a>');
     links.push('Data version ' + esc(D.version || ''));
     $('#footer-links').innerHTML = links.join(' · ');
   }
