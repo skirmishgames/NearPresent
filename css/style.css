@@ -952,3 +952,5 @@ a.btn { text-decoration: none; color: inherit; }
   .unit-thumb, .portrait-strip, .art-credit, .art-fig, .page-banner, .about-art { display: none !important; }
   .unit-row.has-thumb { grid-template-columns: minmax(0, 1fr) auto auto; }
 }
+.book-pointer { margin: 8px 0 14px; font-size: 13px; color: var(--muted); }
+.u-abil { display: block; margin-top: 2px; font-family: var(--font-mono); font-size: 12px; color: var(--accent); }

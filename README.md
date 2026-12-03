@@ -9,7 +9,7 @@ It has seven sections:
 - **Starter forces**: six ready-made forces, one per faction and game type. Open one in the builder and change it.
 - **Quick reference**: the turn sequence and rules, searchable.
 - **Rules index**: a keyword search that points you at the right page of the Core Book.
-- **Factions**: the war, both blocs, and every unit with its stats and abilities.
+- **Factions**: the war, both blocs, and every unit with its cost, move, role and ability names.
 - **About**: what the tool does, plus links to the official site, Patreon, the launch video and the No Dice No Glory episode on YouTube, and where to buy the game.
 
 ## What it checks
@@ -48,7 +48,7 @@ Everything lives in `data/`. `CONTRIBUTING.md` explains each file. Corrections a
 
 ## Not an official product
 
-This is a fan-made tool. NearPresent, its rules, names and artwork belong to Echelon Software. The faction art and miniature photos in `assets/art/` are Echelon Software's and are not covered by this repository's licence. The tool stores short summaries and numbers for quick reference. It does not reproduce the rulebook, and it is not a replacement for it. Check the printed card or book when in doubt. Faction emblems here are original simplified marks, not the official logos.
+This is a fan-made tool. NearPresent, its rules, names and artwork belong to Echelon Software. The faction art and miniature photos in `assets/art/` are Echelon Software's and are not covered by this repository's licence. The tool stores names, costs, movement and one-line hints. Attack and save profiles, full ability rules and card text are left to the unit cards and the book. It does not reproduce the rulebook, and it is not a replacement for it. Check the printed card or book when in doubt. Faction emblems here are original simplified marks, not the official logos.
 
 ## Contact
 

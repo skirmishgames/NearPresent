@@ -15,7 +15,7 @@ Then open http://localhost:8000. The offline file in `dist/` works either way.
 ## Ground rules
 
 - Include the source: book and page number, or card name.
-- Keep `notes` to a short summary, under about 100 characters. The full effect goes in a card's `text` field.
+- Keep `notes` to a one-line hint, under about 100 characters. Do not add attack or save numbers, full ability rules or card text. Those stay in the book, and the validator rejects them.
 - Don't paste long passages from the books. Summarize, and point to the page.
 - An `id` is lowercase with hyphens (`anchorage-prime`), unique and never renamed. Saved forces and share links refer to it.
 
@@ -49,9 +49,7 @@ Then open http://localhost:8000. The offline file in `dist/` works either way.
 | `id`, `name`, `faction`, `set` | Identifier, display name, faction id, book set |
 | `cost` | Cost in CP. CCTs cost 0 |
 | `move` | Movement in inches |
-| `attack` | `{ dice, miss, direct, obstructed, noSave }`. Rolls of `miss` or less miss, `direct` or more hit directly |
-| `save` | `{ kill, stagger }`. A save roll of `kill` or less kills, `stagger` or more staggers |
-| `abilities` | `[{ name, text }]` |
+| `abilities` | `[{ name }]`, names only |
 | `cct`, `chassis`, `per` | CCT only. `per` is `{ points, count }`: `count` per `points` CP |
 
 ## CCT chassis and modules (`chassis`, `modules`)
@@ -67,7 +65,7 @@ A chassis has a base `move` and `slots`. A module names its `chassis`, the `slot
 | `attrs` | Attributes such as `Offensive` or `Launch Tube`. The defender cannot take Offensive Munitions |
 | `roles` | `assault` or `defense` where an Intervention card is for one side only |
 | `airspace` | `true` for cards that only matter in the Airspace Phase |
-| `notes`, `text`, `stats` | Short summary, full effect, list of stat lines |
+| `notes` | One-line hint |
 
 `maxCopies` sets how many copies of each card type one force can hold.
 

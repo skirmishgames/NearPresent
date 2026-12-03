@@ -77,10 +77,10 @@ for (const m of D.modules || []) {
   const slotIds = new Set(ch.slots.map((s) => s.id));
   for (const s of m.slots || []) if (!slotIds.has(s)) err(`module "${m.id}": ${ch.name} has no slot "${s}"`);
   if (m.move != null && !Number.isInteger(m.move)) err(`module "${m.id}": move must be a whole number`);
-  if (!m.text) warn(`module "${m.id}": no text`);
 }
 
 for (const u of D.units || []) {
+  if (u.attack || u.save || (u.abilities || []).some((a) => a.text)) err(`unit "${u.id}": attack, save and ability text stay off the site`);
   if (!factions.has(u.faction)) err(`unit "${u.id}": unknown faction "${u.faction}"`);
   if (!sets.has(u.set)) err(`unit "${u.id}": unknown set "${u.set}"`);
   if (!isInt(u.cost)) err(`unit "${u.id}": cost must be a whole number`);
@@ -90,8 +90,6 @@ for (const u of D.units || []) {
     if (!u.per || !isInt(u.per.points, 1) || !isInt(u.per.count, 1)) err(`unit "${u.id}": a CCT needs per: { points, count }`);
   } else {
     if (u.cost === 0) warn(`unit "${u.id}": costs 0 CP but is not a CCT`);
-    if (!u.attack) warn(`unit "${u.id}": no attack profile`);
-    if (!u.save) warn(`unit "${u.id}": no save profile`);
   }
 }
 
@@ -100,8 +98,8 @@ for (const c of D.cards || []) {
   if (!sets.has(c.set)) err(`card "${c.id}": unknown set "${c.set}"`);
   if (c.type !== 'intervention' && !isInt(c.ep, 1)) err(`card "${c.id}": a ${c.type} needs a whole-number ep cost`);
   if (c.attrs != null && !Array.isArray(c.attrs)) err(`card "${c.id}": attrs must be an array`);
-  if (c.notes && c.notes.length > 100) warn(`card "${c.id}": notes are long. Put the full effect in "text".`);
-  if (!c.text) warn(`card "${c.id}": no "text" for the Full effect panel`);
+  if (c.notes && c.notes.length > 100) warn(`card "${c.id}": notes are long. Keep them to a one-line hint.`);
+  if (c.text || c.stats) err(`card "${c.id}": full card text and stats stay off the site`);
   for (const r of c.roles || []) if (!['assault', 'defense'].includes(r)) err(`card "${c.id}": bad role "${r}"`);
 }
 for (const t of cardTypes) if (!isInt((D.maxCopies || {})[t], 1)) err(`maxCopies.${t} must be a whole number`);

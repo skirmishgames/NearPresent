@@ -443,16 +443,7 @@
     btn.textContent = allOpen ? 'Collapse all' : 'Expand all';
   }
 
-  function cardTextHtml(c) {
-    var open = !!ui.openCards[c.id];
-    var tid = 'ct-' + c.id;
-    var body = (c.stats && c.stats.length ? '<ul class="card-stats">' + c.stats.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' : '') +
-      (c.text ? '<p>' + esc(c.text) + '</p>' : '<p class="tbc">Full effect not added yet. Check the printed card.</p>');
-    return '<div class="card-text">' +
-      '<button type="button" class="text-toggle" data-action="card-text" data-id="' + esc(c.id) + '" aria-expanded="' + open + '" aria-controls="' + esc(tid) + '">' +
-      '<span>' + (open ? 'Hide effect' : 'Full effect') + '</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>' +
-      '<div class="text-body" id="' + esc(tid) + '"' + (open ? '' : ' hidden') + '>' + body + '</div></div>';
-  }
+  function cardTextHtml() { return ''; }
 
   function cardHtml(c) {
     var q = cardQty(state, c.id);
@@ -844,12 +835,6 @@
     }).join('') + '</dl>';
   }
 
-  function statLine(u) {
-    var a = u.attack;
-    if (!a) return '';
-    return a.dice + 'D10: ' + a.miss + ' or less miss, ' + a.direct + '+ direct, ' + a.obstructed + '+ obstructed' + (a.noSave ? ', ' + a.noSave + '+ kills' : '');
-  }
-
   function renderFactionRef() {
     var box = $('#faction-body');
     var html = '';
@@ -879,16 +864,11 @@
         (units.some(function (u) { return u.portrait; }) ? '<div class="portrait-strip" role="list" aria-label="' + esc(f.name) + ' warfighters">' + units.filter(function (u) { return u.portrait; }).map(function (u) {
           return '<figure class="portrait" role="listitem"><img src="' + esc(u.portrait) + '" alt="' + esc(u.name) + ' card art" loading="lazy" decoding="async" width="360" height="600"><figcaption>' + esc(u.name) + ' · ' + (u.cost || 0) + ' ' + PL + '</figcaption></figure>';
         }).join('') + '</div><p class="art-credit">Unit art: Echelon Software.</p>' : '') +
-        '<div class="unit-table-wrap"><table class="unit-table"><thead><tr><th>Unit</th><th>CP</th><th>Move</th><th class="lim-col">Attack, save and abilities</th></tr></thead><tbody>' +
+        '<div class="unit-table-wrap"><table class="unit-table"><thead><tr><th>Unit</th><th>CP</th><th>Move</th><th class="lim-col">Role and abilities</th></tr></thead><tbody>' +
         units.map(function (u) {
-          var det = [];
-          if (u.attack) det.push(statLine(u));
-          if (u.save) det.push('Save 2D10: ' + u.save.kill + ' or less kills, ' + u.save.stagger + '+ staggers, 20+ unaffected');
-          return '<tr><td>' + esc(u.name) + '<span class="u-lim">' + esc((u.abilities || []).map(function (a) { return a.name; }).join(' · ')) + '</span></td><td class="mono">' + (u.cct ? 'free' : u.cost) + '</td><td class="mono">' + (u.move ? u.move + '"' : '') + '</td><td class="lim-col">' + esc(det.join('. ')) + '</td></tr>';
+          return '<tr><td>' + esc(u.name) + '<span class="u-lim">' + esc((u.abilities || []).map(function (a) { return a.name; }).join(' · ')) + '</span></td><td class="mono">' + (u.cct ? 'free' : u.cost) + '</td><td class="mono">' + (u.move ? u.move + '"' : '') + '</td><td class="lim-col">' + esc(u.notes || '') + ((u.abilities || []).length ? '<span class="u-abil">' + esc(u.abilities.map(function (a) { return a.name; }).join(' · ')) + '</span>' : '') + '</td></tr>';
         }).join('') + '</tbody></table></div>' +
-        '<h3 class="sheet-h">Abilities</h3><dl class="ability-list">' + units.map(function (u) {
-          return '<div><dt>' + esc(u.name) + '</dt><dd>' + (u.abilities || []).map(function (a) { return '<b>' + esc(a.name) + '.</b> ' + esc(a.text); }).join('<br>') + '</dd></div>';
-        }).join('') + '</dl>' +
+        '<p class="book-pointer">Attack and save profiles and full ability rules are on the unit cards and in the Core Book.</p>' +
         (ch ? '<h3 class="sheet-h">' + esc(ch.name) + ' chassis</h3>' +
           '<div class="chassis-block' + (f.cctPhoto ? ' has-photo' : '') + '"><ul class="intro-steps-list">' + ch.stats.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' +
           (f.cctPhoto ? '<figure class="cct-photo">' + artImg(f.cctPhoto, '', '(max-width: 760px) 100vw, 480px') + '<figcaption>' + esc(f.cctPhoto.caption || '') + '. Photo: Echelon Software.</figcaption></figure>' : '') +
