@@ -26,6 +26,11 @@ window.NEARPRESENT_DATA = {
     { url: "https://www.youtube.com/watch?v=up8Amyx7nfk", title: "Podcast: No Dice No Glory, episode 162", sub: "Near Present, a modern skirmish game. Listen on YouTube" }
   ],
   artCredit: "Art and miniature photos: Echelon Software.",
+  pageArt: {
+    war: { sm: "assets/art/platform-800.jpg", lg: "assets/art/platform-1600.jpg", alt: "A team moving across a storm-wrecked platform at night, silhouettes with red visors", caption: "Contractors crossing a wrecked platform." },
+    sides: { sm: "assets/art/faction-marks-800.jpg", lg: "assets/art/faction-marks-1600.jpg", alt: "Official marks of Anchorage, Hankou, Theater INDOPAC and both Multifunction Response Teams", caption: "Official marks: Anchorage, Hankou, Theater INDOPAC and the two Multifunction Response Teams." },
+    starters: { sm: "assets/art/face-off-800.jpg", lg: "assets/art/face-off-1600.jpg", alt: "An Anchorage and a Hankou warfighter facing each other", caption: "" }
+  },
 
   sets: [
     { id: "core", name: "Core Book", short: "Core" }
@@ -116,7 +121,7 @@ window.NEARPRESENT_DATA = {
   //   chassis    CCT only: which module table it uses
   units: [
     {
-      id: "anchorage-systems-operator", faction: "anchorage", set: "core", name: "Systems Operator", cost: 50, move: 6,
+      id: "anchorage-systems-operator", portrait: "assets/art/units/anchorage-systems-operator.jpg", faction: "anchorage", set: "core", name: "Systems Operator", cost: 50, move: 6,
       attack: { dice: 5, miss: 5, direct: 6, obstructed: 7 }, save: { kill: 12, stagger: 13 },
       notes: "Calls Munitions, jams incoming ones, can launch an ISR UAS once per game.",
       abilities: [
@@ -126,7 +131,7 @@ window.NEARPRESENT_DATA = {
       ]
     },
     {
-      id: "anchorage-scout", faction: "anchorage", set: "core", name: "Scout", cost: 20, move: 8,
+      id: "anchorage-scout", portrait: "assets/art/units/anchorage-scout.jpg", faction: "anchorage", set: "core", name: "Scout", cost: 20, move: 8,
       attack: { dice: 2, miss: 9, direct: 10, obstructed: 11, noSave: 20 }, save: { kill: 12, stagger: 13 },
       notes: "Cheap core rifleman with Frag, For Effect and Breacher.",
       abilities: [
@@ -146,7 +151,7 @@ window.NEARPRESENT_DATA = {
       ]
     },
     {
-      id: "anchorage-prime", faction: "anchorage", set: "core", name: "Prime", cost: 30, move: 8,
+      id: "anchorage-prime", portrait: "assets/art/units/anchorage-prime.jpg", faction: "anchorage", set: "core", name: "Prime", cost: 30, move: 8,
       attack: { dice: 5, miss: 3, direct: 4, obstructed: 5 }, save: { kill: 12, stagger: 13 },
       notes: "Veteran scout with 5 attack dice and a bigger Breacher blast.",
       abilities: [
@@ -165,7 +170,7 @@ window.NEARPRESENT_DATA = {
       ]
     },
     {
-      id: "hankou-team-leader", faction: "hankou", set: "core", name: "Team Leader", cost: 40, move: 8,
+      id: "hankou-team-leader", portrait: "assets/art/units/hankou-team-leader.jpg", faction: "hankou", set: "core", name: "Team Leader", cost: 40, move: 8,
       attack: { dice: 5, miss: 6, direct: 7, obstructed: 8 }, save: { kill: 14, stagger: 15 },
       notes: "5 attack dice, Pusher, Frag and an ISR UAS once per game.",
       abilities: [
@@ -176,7 +181,7 @@ window.NEARPRESENT_DATA = {
       ]
     },
     {
-      id: "hankou-rifleman", faction: "hankou", set: "core", name: "Rifleman", cost: 20, move: 8,
+      id: "hankou-rifleman", portrait: "assets/art/units/hankou-rifleman.jpg", faction: "hankou", set: "core", name: "Rifleman", cost: 20, move: 8,
       attack: { dice: 2, miss: 9, direct: 10, obstructed: 12, noSave: 20 }, save: { kill: 14, stagger: 15 },
       notes: "Cheap core rifleman with Frag, Breacher and Laser Detector.",
       abilities: [
@@ -186,7 +191,7 @@ window.NEARPRESENT_DATA = {
       ]
     },
     {
-      id: "hankou-automatic-rifleman", faction: "hankou", set: "core", name: "Automatic Rifleman", cost: 40, move: 8,
+      id: "hankou-automatic-rifleman", portrait: "assets/art/units/hankou-automatic-rifleman.jpg", faction: "hankou", set: "core", name: "Automatic Rifleman", cost: 40, move: 8,
       attack: { dice: 2, miss: 9, direct: 10, obstructed: 12, noSave: 20 }, save: { kill: 14, stagger: 15 },
       notes: "Five suppressing attacks per shot and two ACT chits in the Base of Fire Phase.",
       abilities: [
@@ -197,7 +202,7 @@ window.NEARPRESENT_DATA = {
       ]
     },
     {
-      id: "hankou-pioneer", faction: "hankou", set: "core", name: "Pioneer", cost: 30, move: 9,
+      id: "hankou-pioneer", portrait: "assets/art/units/hankou-pioneer.jpg", faction: "hankou", set: "core", name: "Pioneer", cost: 30, move: 9,
       attack: { dice: 5, miss: 5, direct: 6, obstructed: 7 }, save: { kill: 14, stagger: 15 },
       notes: "Marksman. Two Base of Fire activations and a long-range Finishing shot.",
       abilities: [

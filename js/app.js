@@ -39,7 +39,12 @@
 
   function artImg(a, cls, sizes, eager) {
     if (!a) return '';
-    return '<img class="' + (cls || '') + '" src="' + esc(a.sm) + '" srcset="' + esc(a.sm) + ' 800w, ' + esc(a.lg) + ' 1600w" sizes="' + (sizes || '100vw') + '" alt="' + esc(a.alt || '') + '"' + (eager ? '' : ' loading="lazy"') + ' decoding="async">';
+    return '<img class="' + (cls || '') + '" src="' + esc(a.sm) + '" srcset="' + esc(a.sm) + ' 800w, ' + esc(a.lg) + ' ' + (a.lgW || 1600) + 'w" sizes="' + (sizes || '100vw') + '" alt="' + esc(a.alt || '') + '"' + (eager ? '' : ' loading="lazy"') + ' decoding="async">';
+  }
+  function artFigure(a, cls, sizes) {
+    if (!a) return '';
+    return '<figure class="art-fig ' + (cls || '') + '">' + artImg(a, '', sizes || '(max-width: 900px) 100vw, 880px') +
+      '<figcaption>' + (a.caption ? esc(a.caption) + ' ' : '') + 'Art: Echelon Software.</figcaption></figure>';
   }
   function tone(fid) { return fid ? ' tone-' + esc(fid) : ''; }
 
@@ -330,7 +335,9 @@
     if (u.cct && q) {
       for (var i = 0; i < q; i++) load += loadoutHtml(u, i, q);
     }
-    return '<div class="unit-row' + (q ? ' in-team' : '') + '">' +
+    var thumb = u.portrait ? '<img class="unit-thumb" src="' + esc(u.portrait.replace(/\.jpg$/, '-head.jpg')) + '" alt="" loading="lazy" decoding="async">' :
+      '<span class="unit-thumb unit-thumb-empty' + tone(u.faction) + '" aria-hidden="true">' + emblem(u.faction, 'emblem-sm') + '</span>';
+    return '<div class="unit-row has-thumb' + (q ? ' in-team' : '') + '">' + thumb +
       '<div class="unit-main"><div class="unit-name">' + esc(u.name) + '</div>' +
       (u.notes ? '<div class="unit-notes">' + esc(u.notes) + '</div>' : '') +
       (rule.length ? '<div class="unit-rule">' + esc(rule.join(' · ')) + '</div>' : '') +
@@ -690,6 +697,7 @@
       return '<section class="ref-card intro-card" id="intro-' + esc(sec.id) + '">' +
         '<header><h2>' + esc(sec.title) + '</h2>' + (sec.kicker ? '<span class="ref-kicker">' + esc(sec.kicker) + '</span>' : '') + '</header>' +
         (sec.paras || []).map(function (t) { return '<p class="intro-p">' + esc(t) + '</p>'; }).join('') +
+        (D.pageArt && D.pageArt[sec.id] ? artFigure(D.pageArt[sec.id]) : '') +
         (sec.blocs ? blocs() : '') +
         (sec.items && sec.items.length ? dl(sec.items) : '') +
         (sec.steps && sec.steps.length ? '<ol class="intro-steps">' + sec.steps.map(function (st) {
@@ -715,7 +723,8 @@
     if (!box) return;
     if (!ST.length) { box.innerHTML = '<div class="empty">No starter forces yet (data/starters.js).</div>'; return; }
     var modeIds = D.modes.filter(function (m) { return ST.some(function (x) { return x.mode === m.id; }); });
-    var chips = '<div class="chips" role="group" aria-label="Filter by game type">' +
+    var banner = D.pageArt && D.pageArt.starters ? '<div class="page-banner">' + artImg(D.pageArt.starters, '', '(max-width: 1240px) 100vw, 1200px') + '</div>' : '';
+    var chips = banner + '<div class="chips" role="group" aria-label="Filter by game type">' +
       '<button type="button" class="chip" aria-pressed="' + (ui.starterMode === 'all') + '" data-action="starter-mode" data-id="all">All game types</button>' +
       modeIds.map(function (m) {
         return '<button type="button" class="chip" aria-pressed="' + (ui.starterMode === m.id) + '" data-action="starter-mode" data-id="' + esc(m.id) + '">' + esc(m.name) + '</button>';
@@ -866,6 +875,9 @@
         (f.tagline ? '<p class="tagline">' + esc(f.tagline) + '</p>' : '') + '</div></header>' +
         (f.lore ? '<p class="lore">' + esc(f.lore) + '</p>' : '') +
         (f.note ? '<div class="faction-facts"><p class="fact-note">' + esc(f.note) + '</p></div>' : '') +
+        (units.some(function (u) { return u.portrait; }) ? '<div class="portrait-strip" role="list" aria-label="' + esc(f.name) + ' warfighters">' + units.filter(function (u) { return u.portrait; }).map(function (u) {
+          return '<figure class="portrait" role="listitem"><img src="' + esc(u.portrait) + '" alt="' + esc(u.name) + ' card art" loading="lazy" decoding="async" width="360" height="600"><figcaption>' + esc(u.name) + ' · ' + (u.cost || 0) + ' ' + PL + '</figcaption></figure>';
+        }).join('') + '</div><p class="art-credit">Unit art: Echelon Software.</p>' : '') +
         '<div class="unit-table-wrap"><table class="unit-table"><thead><tr><th>Unit</th><th>CP</th><th>Move</th><th class="lim-col">Attack, save and abilities</th></tr></thead><tbody>' +
         units.map(function (u) {
           var det = [];
