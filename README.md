@@ -7,7 +7,7 @@ It has seven sections:
 - **Build**: pick a game type, faction, team and CCT load-outs, then cards and Enabler Points. A live force sheet shows your CP and EP and flags anything that breaks a limit.
 - **Introduction**: what the game is and how to build a first force.
 - **Starter forces**: six ready-made forces, one per faction and game type. Open one in the builder and change it.
-- **Quick reference**: the turn sequence and rules, searchable.
+- **Quick reference**: turn order reminders with Core Book page numbers, searchable. It is a memory aid, not a rules summary.
 - **Rules index**: a keyword search that points you at the right page of the Core Book.
 - **Factions**: the war, both blocs, and every unit with its cost, move, role and ability names.
 - **About**: what the tool does, plus links to the official site, Patreon, the launch video and the No Dice No Glory episode on YouTube, and where to buy the game.

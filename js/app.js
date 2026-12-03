@@ -642,7 +642,8 @@
       shown += items.length + (leadHit ? 1 : 0);
       return '<section class="ref-card' + (sec.number ? ' phase' : '') + '" id="ref-' + esc(sec.id) + '">' +
         '<header><h2>' + (sec.number ? '<span class="phase-num">' + sec.number + '</span>' : '') + esc(sec.title) + '</h2>' +
-        (sec.kicker ? '<span class="ref-kicker">' + esc(sec.kicker) + '</span>' : '') + '</header>' +
+        (sec.kicker ? '<span class="ref-kicker">' + esc(sec.kicker) + '</span>' : '') +
+        (sec.pages ? '<span class="ref-pages">Core Book pp. ' + esc(sec.pages) + '</span>' : '') + '</header>' +
         (sec.lead && leadHit ? '<p class="ref-lead">' + highlight(sec.lead, q) + '</p>' : '') +
         (items.length ? '<dl>' + items.map(function (it) { return '<div><dt>' + highlight(it.term, q) + '</dt><dd>' + highlight(it.text, q) + '</dd></div>'; }).join('') + '</dl>' : '') +
         '</section>';

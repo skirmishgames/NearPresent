@@ -67,15 +67,15 @@ window.NEARPRESENT_INTRO = {
         },
         {
           title: "Base of Fire Phase",
-          text: "Units alternate shooting from where they stand. Every die gets +1, but a unit cannot move or turn."
+          text: "Units alternate shooting from where they stand. They get a bonus for standing still, but cannot move or turn."
         },
         {
           title: "Maneuver Phase",
-          text: "Units alternate moving and shooting. Walking into an enemy sector of fire invites Reaction Fire at -3, so cover, doors and breaching matter."
+          text: "Units alternate moving and shooting. Walking into an enemy sector of fire invites Reaction Fire, so cover, doors and breaching matter."
         },
         {
           title: "Finishing Phase",
-          text: "Frag grenades go off, then units within 3 in. of an enemy make a last attack. Cleanup follows and the next turn begins.",
+          text: "Frag grenades go off, then units close to an enemy make a last attack. Cleanup follows and the next turn begins.",
           items: [
             { term: "Winning", text: "The assaulter wins by meeting the Success Criteria, usually by clearing the Strongpoint, before the fifth turn ends. The defender wins by stopping that." },
             { term: "Campaign", text: "A series of contracts over three platforms, with limited Munitions that run out." }
@@ -90,7 +90,7 @@ window.NEARPRESENT_INTRO = {
       next: [
         { view: "starters", label: "Starter forces", text: "Ready-made forces for each side." },
         { view: "build", label: "Build a force", text: "Pick units, CCT modules, Munitions and cards." },
-        { view: "reference", label: "Quick reference", text: "Turn sequence and rules summaries." },
+        { view: "reference", label: "Quick reference", text: "Turn order reminders with Core Book pages." },
         { view: "rules", label: "Rules index", text: "Find a rule in the Core Book." }
       ]
     }

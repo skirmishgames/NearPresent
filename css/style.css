@@ -954,3 +954,4 @@ a.btn { text-decoration: none; color: inherit; }
 }
 .book-pointer { margin: 8px 0 14px; font-size: 13px; color: var(--muted); }
 .u-abil { display: block; margin-top: 2px; font-family: var(--font-mono); font-size: 12px; color: var(--accent); }
+.ref-pages { display: inline-block; margin-top: 4px; font-family: var(--font-mono); font-size: 12px; color: var(--accent); }
