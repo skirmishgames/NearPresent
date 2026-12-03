@@ -10,7 +10,7 @@ It has seven sections:
 - **Quick reference**: the turn sequence and rules, searchable.
 - **Rules index**: a keyword search that points you at the right page of the Core Book.
 - **Factions**: the war, both blocs, and every unit with its stats and abilities.
-- **About**: what the tool does, plus links to the official site, Patreon, the launch video on YouTube and where to buy the game.
+- **About**: what the tool does, plus links to the official site, Patreon, the launch video and the No Dice No Glory episode on YouTube, and where to buy the game.
 
 ## What it checks
 

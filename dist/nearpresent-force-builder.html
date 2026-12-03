@@ -867,8 +867,9 @@ a.btn { text-decoration: none; color: inherit; }
   background: #0b0e10; color: #fff; border: 2px solid #fff;
 }
 .hero-split figcaption { grid-column: 1 / -1; padding: 6px 12px; font-size: 12px; color: #a5adab; background: #0b0e10; }
+.video-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 10px; margin: 0 0 18px; }
 .video-link {
-  display: flex; align-items: center; gap: 12px; margin: 0 0 18px; padding: 12px 14px; max-width: 880px;
+  display: flex; align-items: center; gap: 12px; margin: 0; padding: 12px 14px;
   border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: var(--r);
   background: var(--surface); color: var(--ink); text-decoration: none;
 }
@@ -916,7 +917,7 @@ a.btn { text-decoration: none; color: inherit; }
   .bloc-map { grid-template-columns: minmax(0, 1fr); }
 }
 @media print {
-  .faction-card-art, .hero-split, .video-link, .faction-banner, .cct-photo { display: none !important; }
+  .faction-card-art, .hero-split, .video-links, .faction-banner, .cct-photo { display: none !important; }
   .topbar { background-image: none; }
 }
 
@@ -1130,11 +1131,12 @@ a.btn { text-decoration: none; color: inherit; }
     </section>
     <section class="ref-card intro-card" id="about-game">
       <header><h2>Get the game</h2><span class="ref-kicker">Buy it from the source</span></header>
-      <p class="intro-p">NearPresent is published by Echelon Software. Rulebooks and models are listed on the official 28mm page. You can also find the game through the Patreon page, and see the models on YouTube.</p>
+      <p class="intro-p">NearPresent is published by Echelon Software. Rulebooks and models are listed on the official 28mm page. You can also find the game through the Patreon page, and see the models on YouTube. No Dice No Glory covered the game in episode 162 of their podcast.</p>
       <div class="about-links">
         <a class="about-link" href="https://www.near-present.com/28mm.html" target="_blank" rel="noopener"><b>Official site</b><span>near-present.com/28mm.html</span></a>
         <a class="about-link" href="https://www.patreon.com/c/blackpowderredearth/posts" target="_blank" rel="noopener"><b>Patreon</b><span>patreon.com/blackpowderredearth</span></a>
         <a class="about-link" href="https://youtu.be/0T_3yZs-tAY" target="_blank" rel="noopener"><b>YouTube</b><span>28mm launch line-up on the _NearPresent channel</span></a>
+        <a class="about-link" href="https://www.youtube.com/watch?v=up8Amyx7nfk" target="_blank" rel="noopener"><b>Podcast</b><span>No Dice No Glory, episode 162: Near Present, a modern skirmish game</span></a>
       </div>
       <p class="intro-p">The game can also be bought on Amazon.</p>
     </section>
@@ -1186,7 +1188,10 @@ window.NEARPRESENT_DATA = {
   repoUrl: "https://github.com/skirmishgames/NearPresent",
   // Link in the top bar so players can switch to the sister tool. Change the url if the site moves.
   otherGame: { name: "BPRE", url: "https://bpre.skirmishgames.app/" },
-  video: { url: "https://youtu.be/0T_3yZs-tAY", title: "NearPresent 28mm launch line-up", channel: "_NearPresent on YouTube" },
+  videos: [
+    { url: "https://youtu.be/0T_3yZs-tAY", title: "NearPresent 28mm launch line-up", sub: "Watch the models on _NearPresent on YouTube" },
+    { url: "https://www.youtube.com/watch?v=up8Amyx7nfk", title: "Podcast: No Dice No Glory, episode 162", sub: "Near Present, a modern skirmish game. Listen on YouTube" }
+  ],
   artCredit: "Art and miniature photos: Echelon Software.",
 
   sets: [
@@ -2730,7 +2735,9 @@ window.NEARPRESENT_RULES_INDEX = {
           artImg(f.art, 'hero-img', '(max-width: 640px) 100vw, 620px', true) +
           '<span class="hero-label">' + emblem(f.id, 'emblem-sm') + '<span><b>' + esc(f.name) + '</b><small>' + esc(f.bloc || '') + '</small></span></span></button>';
       }).join('') + '<figcaption>' + esc(D.artCredit || '') + '</figcaption></figure>';
-      if (D.video) hero += '<a class="video-link" href="' + esc(D.video.url) + '" target="_blank" rel="noopener"><span class="play" aria-hidden="true"></span><span><b>' + esc(D.video.title) + '</b><small>Watch the models on ' + esc(D.video.channel) + '</small></span></a>';
+      if (D.videos && D.videos.length) hero += '<div class="video-links">' + D.videos.map(function (v) {
+        return '<a class="video-link" href="' + esc(v.url) + '" target="_blank" rel="noopener"><span class="play" aria-hidden="true"></span><span><b>' + esc(v.title) + '</b><small>' + esc(v.sub) + '</small></span></a>';
+      }).join('') + '</div>';
     }
     box.innerHTML = hero + '<div class="intro-stack">' + IN.sections.map(function (sec) {
       return '<section class="ref-card intro-card" id="intro-' + esc(sec.id) + '">' +

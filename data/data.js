@@ -21,7 +21,10 @@ window.NEARPRESENT_DATA = {
   repoUrl: "https://github.com/skirmishgames/NearPresent",
   // Link in the top bar so players can switch to the sister tool. Change the url if the site moves.
   otherGame: { name: "BPRE", url: "https://bpre.skirmishgames.app/" },
-  video: { url: "https://youtu.be/0T_3yZs-tAY", title: "NearPresent 28mm launch line-up", channel: "_NearPresent on YouTube" },
+  videos: [
+    { url: "https://youtu.be/0T_3yZs-tAY", title: "NearPresent 28mm launch line-up", sub: "Watch the models on _NearPresent on YouTube" },
+    { url: "https://www.youtube.com/watch?v=up8Amyx7nfk", title: "Podcast: No Dice No Glory, episode 162", sub: "Near Present, a modern skirmish game. Listen on YouTube" }
+  ],
   artCredit: "Art and miniature photos: Echelon Software.",
 
   sets: [

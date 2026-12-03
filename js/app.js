@@ -682,7 +682,9 @@
           artImg(f.art, 'hero-img', '(max-width: 640px) 100vw, 620px', true) +
           '<span class="hero-label">' + emblem(f.id, 'emblem-sm') + '<span><b>' + esc(f.name) + '</b><small>' + esc(f.bloc || '') + '</small></span></span></button>';
       }).join('') + '<figcaption>' + esc(D.artCredit || '') + '</figcaption></figure>';
-      if (D.video) hero += '<a class="video-link" href="' + esc(D.video.url) + '" target="_blank" rel="noopener"><span class="play" aria-hidden="true"></span><span><b>' + esc(D.video.title) + '</b><small>Watch the models on ' + esc(D.video.channel) + '</small></span></a>';
+      if (D.videos && D.videos.length) hero += '<div class="video-links">' + D.videos.map(function (v) {
+        return '<a class="video-link" href="' + esc(v.url) + '" target="_blank" rel="noopener"><span class="play" aria-hidden="true"></span><span><b>' + esc(v.title) + '</b><small>' + esc(v.sub) + '</small></span></a>';
+      }).join('') + '</div>';
     }
     box.innerHTML = hero + '<div class="intro-stack">' + IN.sections.map(function (sec) {
       return '<section class="ref-card intro-card" id="intro-' + esc(sec.id) + '">' +
