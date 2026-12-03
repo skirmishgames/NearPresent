@@ -21,6 +21,8 @@ window.NEARPRESENT_DATA = {
   repoUrl: "https://github.com/skirmishgames/NearPresent",
   // Link in the top bar so players can switch to the sister tool. Change the url if the site moves.
   otherGame: { name: "BPRE", url: "https://bpre.skirmishgames.app/" },
+  video: { url: "https://youtu.be/0T_3yZs-tAY", title: "NearPresent 28mm launch line-up", channel: "_NearPresent on YouTube" },
+  artCredit: "Art and miniature photos: Echelon Software.",
 
   sets: [
     { id: "core", name: "Core Book", short: "Core" }
@@ -83,7 +85,9 @@ window.NEARPRESENT_DATA = {
       tagline: "Elite scouts, systems operators and one heavy CCT.",
       lore: "A joint venture between the Copland Group and Nabeshima Industries. Anchorage began as a marine construction company working in heavy weather and conflict-hit coastal areas, and became the US Navy's go-to contractor in the South China Sea. After the Paracletus storm formed, its Multi-Function Response Team Ember was forward deployed along the western edge of the storm wall. The standing directive is to stop Hankou from exploiting and recovering Colossus assets.",
       note: "One CCT per 300 CP. The Hound CCT has a 270 degree front arc and 3D10 saves from the front and sides.",
-      emblem: "assets/factions/anchorage.svg"
+      emblem: "assets/factions/anchorage.svg",
+      art: { sm: "assets/art/anchorage-800.jpg", lg: "assets/art/anchorage-1600.jpg", alt: "Two Anchorage scouts in night-vision helmets with rifles, painted art" },
+      cctPhoto: { sm: "assets/art/anchorage-cct-800.jpg", lg: "assets/art/anchorage-cct-1600.jpg", alt: "Two Hound CCT miniatures on round bases", caption: "Hound CCT miniatures" }
     },
     {
       id: "hankou",
@@ -93,7 +97,9 @@ window.NEARPRESENT_DATA = {
       tagline: "Marksmen, automatic fire and two fast, fragile CCTs.",
       lore: "A Chinese defense and marine manufacturing company based in Wuhan, built on additive ShipPrinting for brown-water vessels and bases. After a clash between PNLAN Maritime Militia and Anchorage craft, Hankou opened a fishery enterprise across the contested waters, staffed with recently retired PNLAN Marines and special operations troops. Since the Colossus planetfall its activity has been openly hostile to USN and Anchorage assets.",
       note: "Two CCT per 300 CP. The ZQ44 is a Light CCT with a 180 degree front arc and 2D10 saves.",
-      emblem: "assets/factions/hankou.svg"
+      emblem: "assets/factions/hankou.svg",
+      art: { sm: "assets/art/hankou-800.jpg", lg: "assets/art/hankou-1600.jpg", alt: "Two Hankou warfighters in night-vision helmets, rifles raised, painted art" },
+      cctPhoto: { sm: "assets/art/hankou-cct-800.jpg", lg: "assets/art/hankou-cct-1600.jpg", alt: "Two ZQ44 CCT miniatures on round bases", caption: "ZQ44 CCT miniatures" }
     }
   ],
 

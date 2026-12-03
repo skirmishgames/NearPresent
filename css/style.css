@@ -12,6 +12,10 @@
   --ok: #2e6a3a;
   --warn: #8a5d00;
   --bad: #a3261f;
+  /* Faction tones, taken from the box art: Anchorage ember red, Hankou storm teal. */
+  --anch: #b8361a; --anch-soft: #f6ddd3; --anch-ink: #ffffff;
+  --hank: #0b7470; --hank-soft: #d3ebe8; --hank-ink: #ffffff;
+  --storm: rgba(20, 40, 50, .045);
 
   --font-display: "Saira Stencil One", "Impact", "Arial Narrow", sans-serif;
   --font-head: "Barlow Condensed", "Arial Narrow", "Helvetica Neue", sans-serif;
@@ -36,6 +40,9 @@
     --ok: #74c083;
     --warn: #e0b24a;
     --bad: #ef6b5f;
+    --anch: #f2774d; --anch-soft: #3b1f15; --anch-ink: #1c0904;
+    --hank: #43c4bb; --hank-soft: #102f2d; --hank-ink: #031917;
+    --storm: rgba(160, 205, 215, .035);
     color-scheme: dark;
   }
 }
@@ -52,6 +59,9 @@
   --ok: #74c083;
   --warn: #e0b24a;
   --bad: #ef6b5f;
+  --anch: #f2774d; --anch-soft: #3b1f15; --anch-ink: #1c0904;
+  --hank: #43c4bb; --hank-soft: #102f2d; --hank-ink: #031917;
+  --storm: rgba(160, 205, 215, .035);
   color-scheme: dark;
 }
 
@@ -618,7 +628,7 @@ mark { background: var(--accent-soft); color: var(--ink); border-radius: 2px; pa
 .lore { margin: 0; max-width: 75ch; }
 .faction-facts { display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: center; }
 .faction-facts > div { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-.fact-note { margin: 0; font-size: 13.5px; color: var(--bad); max-width: 70ch; }
+.fact-note { margin: 0; font-size: 13.5px; color: var(--ink); max-width: 70ch; padding-left: 10px; border-left: 3px solid var(--accent); }
 .muted { color: var(--muted); font-size: 14px; }
 .unit-table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--r); }
 .unit-table { width: 100%; border-collapse: collapse; font-size: 14px; }
@@ -773,3 +783,124 @@ a.btn { text-decoration: none; color: inherit; }
   .top-actions .switch-game { flex: 0 0 auto; }
 }
 .intro-p a, .footer a { color: var(--accent); }
+
+
+/* ---------- Theme: storm wall and faction colours ---------- */
+/* The chosen faction tints the whole app; reference pages tint each faction block. */
+:root[data-faction="anchorage"], .tone-anchorage { --accent: var(--anch); --accent-soft: var(--anch-soft); --accent-ink: var(--anch-ink); }
+:root[data-faction="hankou"], .tone-hankou { --accent: var(--hank); --accent-soft: var(--hank-soft); --accent-ink: var(--hank-ink); }
+
+/* Wind-driven rain across the top bar, like the storm in the box art. */
+.topbar {
+  background-image: repeating-linear-gradient(112deg, transparent 0 11px, var(--storm) 11px 12px, transparent 12px 23px);
+  background-color: var(--surface);
+  border-bottom: 2px solid var(--accent);
+}
+.wordmark { text-transform: uppercase; letter-spacing: .04em; }
+.step-num { border-color: var(--accent); color: var(--accent); }
+
+/* Build step 2: faction cards carry their art */
+.faction-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.bloc-grid { grid-template-columns: minmax(0, 1fr); }
+.faction-card.has-art {
+  position: relative; overflow: hidden; isolation: isolate;
+  min-height: 150px; align-content: end; padding: 14px;
+  border-color: #000; background: #0d1113; color: #f2f3f0;
+}
+.faction-card-art { position: absolute; inset: 0; z-index: -1; }
+.faction-card-art img { width: 100%; height: 100%; object-fit: cover; object-position: 30% 42%; filter: saturate(.85); transition: transform .3s ease, filter .3s ease; }
+.faction-card-art::after {
+  content: ""; position: absolute; inset: 0;
+  background:
+    radial-gradient(circle, rgba(0,0,0,.35) 1px, transparent 1.6px) 0 0 / 5px 5px,
+    linear-gradient(180deg, rgba(8,11,13,.05) 0%, rgba(8,11,13,.55) 45%, rgba(8,11,13,.94) 100%);
+}
+.faction-card.has-art .emblem { color: #fff; }
+.faction-card.has-art .faction-sub { color: #c9cfcd; }
+.faction-card.has-art .faction-name { font-size: 22px; }
+.faction-card.has-art:hover:not([disabled]) { border-color: var(--accent); }
+.faction-card.has-art:hover .faction-card-art img { transform: scale(1.03); }
+.faction-card.has-art[aria-checked="true"] { background: #0d1113; border-color: var(--accent); box-shadow: inset 0 0 0 2px var(--accent); }
+.faction-card.has-art[aria-checked="true"] .faction-card-art img { filter: none; }
+.faction-card.has-art[aria-checked="true"]::before {
+  content: "Selected"; position: absolute; top: 10px; right: 10px;
+  font-family: var(--font-head); font-weight: 700; font-size: 12px; letter-spacing: .1em; text-transform: uppercase;
+  padding: 2px 8px; border-radius: 3px; background: var(--accent); color: var(--accent-ink);
+}
+
+/* Introduction hero */
+.hero-split {
+  position: relative; margin: 0 0 18px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0; border-radius: var(--r); overflow: hidden; background: #000;
+}
+.hero-panel { position: relative; display: block; padding: 0; border: 0; margin: 0; background: #000; cursor: pointer; aspect-ratio: 1920 / 1252; overflow: hidden; color: #fff; text-align: left; }
+.hero-vs + .hero-panel { border-left: 3px solid #000; }
+.hero-img { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; transition: transform .4s ease; }
+.hero-panel:hover .hero-img { transform: scale(1.03); }
+.hero-panel::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(180deg, transparent 50%, rgba(5,8,10,.9) 100%);
+  box-shadow: inset 0 -4px 0 var(--accent);
+}
+.hero-label { position: absolute; left: 14px; bottom: 14px; z-index: 1; display: flex; align-items: center; gap: 10px; }
+.hero-label .emblem { color: var(--accent); width: 34px; height: 34px; }
+.hero-label b { display: block; font-family: var(--font-head); font-size: 26px; text-transform: uppercase; letter-spacing: .05em; line-height: 1; }
+.hero-label small { font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: .1em; color: #c9cfcd; }
+.hero-vs {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) skewX(-8deg); z-index: 2;
+  font-family: var(--font-display); font-size: 30px; line-height: 1; padding: 8px 12px;
+  background: #0b0e10; color: #fff; border: 2px solid #fff;
+}
+.hero-split figcaption { grid-column: 1 / -1; padding: 6px 12px; font-size: 12px; color: #a5adab; background: #0b0e10; }
+.video-link {
+  display: flex; align-items: center; gap: 12px; margin: 0 0 18px; padding: 12px 14px; max-width: 880px;
+  border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: var(--r);
+  background: var(--surface); color: var(--ink); text-decoration: none;
+}
+.video-link:hover { border-color: var(--accent); }
+.video-link b { display: block; font-family: var(--font-head); font-size: 18px; text-transform: uppercase; letter-spacing: .04em; }
+.video-link small { color: var(--muted); font-size: 13px; }
+.video-link .play { flex: none; width: 38px; height: 38px; border-radius: 50%; background: var(--accent); position: relative; }
+.video-link .play::after { content: ""; position: absolute; left: 15px; top: 11px; border: 8px solid transparent; border-left: 12px solid var(--accent-ink); border-right: 0; }
+
+/* Factions page */
+.bloc-map { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: stretch; }
+.bloc-map .vs { align-self: center; }
+.bloc-col { border-top: 3px solid var(--line); }
+.bloc-map .bloc-col:first-child { border-top-color: var(--anch); }
+.bloc-map .bloc-col:last-child { border-top-color: var(--hank); }
+.bloc-faction .emblem { color: var(--accent); }
+.faction-ref { border-top: 4px solid var(--accent); padding-top: 0; overflow: hidden; }
+.faction-ref header .emblem { color: var(--accent); }
+.faction-banner { margin: 0 -18px; height: clamp(170px, 28vw, 320px); position: relative; overflow: hidden; background: #000; }
+.faction-banner img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0%; display: block; }
+.faction-banner::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 60%, var(--surface) 100%); }
+.faction-banner + header { margin-top: -34px; position: relative; z-index: 1; }
+.faction-banner + header .emblem-xl { background-color: var(--accent); box-shadow: 0 0 0 6px var(--surface); border-radius: 10px; }
+.chassis-block.has-photo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); gap: 16px; align-items: start; }
+.cct-photo { margin: 0; border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; background: #111; }
+.cct-photo img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+.cct-photo figcaption { padding: 6px 10px; font-size: 12px; color: var(--muted); background: var(--surface-2); }
+.starter header .emblem { color: var(--accent); }
+.starter { border-top: 3px solid var(--accent); }
+
+@media (max-width: 760px) {
+  .chassis-block.has-photo { grid-template-columns: minmax(0, 1fr); }
+  .faction-banner { margin: 0 -14px; }
+}
+@media (max-width: 440px) {
+  .wordmark { font-size: 20px; }
+  .brand-sub { font-size: 11px; letter-spacing: .12em; }
+}
+@media (max-width: 640px) {
+  .faction-grid { grid-template-columns: minmax(0, 1fr); }
+  .faction-card.has-art { min-height: 130px; }
+  .hero-split { grid-template-columns: minmax(0, 1fr); }
+  .hero-split .hero-vs + .hero-panel { border-left: 0; border-top: 3px solid #000; }
+  .hero-vs { font-size: 22px; padding: 6px 10px; }
+  .bloc-map { grid-template-columns: minmax(0, 1fr); }
+}
+@media print {
+  .faction-card-art, .hero-split, .video-link, .faction-banner, .cct-photo { display: none !important; }
+  .topbar { background-image: none; }
+}

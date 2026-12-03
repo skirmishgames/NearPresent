@@ -37,6 +37,12 @@
   var MAXC = D.maxCopies || {};
   var CARD_TYPES = { intervention: 'Intervention', munition: 'Munition', emplacement: 'Emplacement' };
 
+  function artImg(a, cls, sizes, eager) {
+    if (!a) return '';
+    return '<img class="' + (cls || '') + '" src="' + esc(a.sm) + '" srcset="' + esc(a.sm) + ' 800w, ' + esc(a.lg) + ' 1600w" sizes="' + (sizes || '100vw') + '" alt="' + esc(a.alt || '') + '"' + (eager ? '' : ' loading="lazy"') + ' decoding="async">';
+  }
+  function tone(fid) { return fid ? ' tone-' + esc(fid) : ''; }
+
   function emblem(fid, cls) {
     var f = FACTIONS[fid];
     if (!f || !f.emblem) return '';
@@ -286,7 +292,8 @@
       return '<div class="bloc"><div class="bloc-name">' + esc(b) + '</div><div class="bloc-grid">' +
         D.factions.filter(function (f) { return f.bloc === b; }).map(function (f) {
           var on = f.id === state.faction;
-          return '<button type="button" role="radio" class="faction-card has-emblem" aria-checked="' + on + '" data-action="set-faction" data-id="' + esc(f.id) + '">' +
+          return '<button type="button" role="radio" class="faction-card has-emblem' + (f.art ? ' has-art' : '') + tone(f.id) + '" aria-checked="' + on + '" data-action="set-faction" data-id="' + esc(f.id) + '">' +
+            (f.art ? '<span class="faction-card-art" aria-hidden="true">' + artImg(f.art, '', '(max-width: 640px) 100vw, 420px', true) + '</span>' : '') +
             emblem(f.id, 'emblem-lg') +
             '<span class="faction-text"><span class="faction-name">' + esc(f.name) + '</span>' +
             '<span class="faction-sub">' + esc(f.subtitle || '') + '</span></span></button>';
@@ -578,6 +585,8 @@
   }
 
   function render() {
+    if (state.faction) document.documentElement.setAttribute('data-faction', state.faction);
+    else document.documentElement.removeAttribute('data-faction');
     renderMode();
     renderFaction();
     renderTeam();
@@ -664,7 +673,18 @@
       }).join('') + '</div>';
     }
 
-    box.innerHTML = '<div class="intro-stack">' + IN.sections.map(function (sec) {
+    var hero = '';
+    var withArt = D.factions.filter(function (f) { return f.art; });
+    if (withArt.length) {
+      hero = '<figure class="hero-split">' + withArt.map(function (f, i) {
+        return (i ? '<span class="hero-vs" aria-hidden="true">VS</span>' : '') +
+          '<button type="button" class="hero-panel' + tone(f.id) + '" data-action="jump-faction" data-id="' + esc(f.id) + '">' +
+          artImg(f.art, 'hero-img', '(max-width: 640px) 100vw, 620px', true) +
+          '<span class="hero-label">' + emblem(f.id, 'emblem-sm') + '<span><b>' + esc(f.name) + '</b><small>' + esc(f.bloc || '') + '</small></span></span></button>';
+      }).join('') + '<figcaption>' + esc(D.artCredit || '') + '</figcaption></figure>';
+      if (D.video) hero += '<a class="video-link" href="' + esc(D.video.url) + '" target="_blank" rel="noopener"><span class="play" aria-hidden="true"></span><span><b>' + esc(D.video.title) + '</b><small>Watch the models on ' + esc(D.video.channel) + '</small></span></a>';
+    }
+    box.innerHTML = hero + '<div class="intro-stack">' + IN.sections.map(function (sec) {
       return '<section class="ref-card intro-card" id="intro-' + esc(sec.id) + '">' +
         '<header><h2>' + esc(sec.title) + '</h2>' + (sec.kicker ? '<span class="ref-kicker">' + esc(sec.kicker) + '</span>' : '') + '</header>' +
         (sec.paras || []).map(function (t) { return '<p class="intro-p">' + esc(t) + '</p>'; }).join('') +
@@ -716,7 +736,7 @@
       });
       var ep = epPool(st);
       var epRows = pickedCards(st, 'munition').concat(pickedCards(st, 'emplacement'));
-      return '<article class="starter" id="s-' + esc(x.id) + '">' +
+      return '<article class="starter' + tone(x.faction) + '" id="s-' + esc(x.id) + '">' +
         '<header>' + emblem(x.faction, 'emblem-lg') +
         '<div><span class="bloc-name">' + esc(f.name) + '</span><h2>' + esc(x.name) + '</h2></div></header>' +
         '<div class="starter-tags"><span class="turn-chip on">' + esc(x.style || '') + '</span>' +
@@ -828,7 +848,7 @@
           '<div class="bloc-col"><h2>' + esc(b.name) + '</h2><div class="bloc-row">' +
           b.factions.map(function (fid) {
             var f = FACTIONS[fid];
-            return f ? '<a class="bloc-faction" href="#f-' + esc(fid) + '" data-action="jump-faction" data-id="' + esc(fid) + '">' + emblem(fid, 'emblem-md') + '<span>' + esc(f.name) + '</span></a>' : '';
+            return f ? '<a class="bloc-faction' + tone(fid) + '" href="#f-' + esc(fid) + '" data-action="jump-faction" data-id="' + esc(fid) + '">' + emblem(fid, 'emblem-md') + '<span>' + esc(f.name) + '</span></a>' : '';
           }).join('') + '</div><p>' + esc(b.note || '') + '</p></div>';
       }).join('') + '</section>';
     }
@@ -837,8 +857,9 @@
     html += D.factions.map(function (f) {
       var units = D.units.filter(function (u) { return u.faction === f.id; });
       var ch = D.chassis.filter(function (c) { return c.faction === f.id; })[0];
-      return '<article class="faction-ref" id="f-' + esc(f.id) + '">' +
-        '<header>' + emblem(f.id, 'emblem-xl') + '<div><span class="bloc-name">' + esc(f.bloc || '') + '</span>' +
+      return '<article class="faction-ref' + tone(f.id) + '" id="f-' + esc(f.id) + '">' +
+        (f.art ? '<div class="faction-banner">' + artImg(f.art, '', '(max-width: 1240px) 100vw, 1200px') + '</div>' : '') +
+        '<header>'  + emblem(f.id, 'emblem-xl') + '<div><span class="bloc-name">' + esc(f.bloc || '') + '</span>' +
         '<h2>' + esc(f.name) + ' <span class="faction-sub">' + esc(f.subtitle || '') + '</span></h2>' +
         (f.tagline ? '<p class="tagline">' + esc(f.tagline) + '</p>' : '') + '</div></header>' +
         (f.lore ? '<p class="lore">' + esc(f.lore) + '</p>' : '') +
@@ -853,8 +874,11 @@
         '<h3 class="sheet-h">Abilities</h3><dl class="ability-list">' + units.map(function (u) {
           return '<div><dt>' + esc(u.name) + '</dt><dd>' + (u.abilities || []).map(function (a) { return '<b>' + esc(a.name) + '.</b> ' + esc(a.text); }).join('<br>') + '</dd></div>';
         }).join('') + '</dl>' +
-        (ch ? '<h3 class="sheet-h">' + esc(ch.name) + ' chassis</h3><ul class="intro-steps-list">' + ch.stats.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' + moduleListHtml(ch) : '') +
-        '<button type="button" class="btn primary" data-action="build-with" data-id="' + esc(f.id) + '">Build a ' + esc(f.name) + ' force</button>' +
+        (ch ? '<h3 class="sheet-h">' + esc(ch.name) + ' chassis</h3>' +
+          '<div class="chassis-block' + (f.cctPhoto ? ' has-photo' : '') + '"><ul class="intro-steps-list">' + ch.stats.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' +
+          (f.cctPhoto ? '<figure class="cct-photo">' + artImg(f.cctPhoto, '', '(max-width: 760px) 100vw, 480px') + '<figcaption>' + esc(f.cctPhoto.caption || '') + '. Photo: Echelon Software.</figcaption></figure>' : '') +
+          '</div>' + moduleListHtml(ch) : '') +
+        '<button type="button" class="btn primary" data-action="build-with" data-id="' + esc(f.id) + '">Build ' + (/^[aeiou]/i.test(f.name) ? 'an ' : 'a ') + esc(f.name) + ' force</button>' +
         '</article>';
     }).join('');
     box.innerHTML = html;
@@ -1046,6 +1070,7 @@
     'set-view': function (id) { setView(id); },
     'jump-faction': function (id, el, e) {
       if (e) e.preventDefault();
+      if (ui.view !== 'factions') setView('factions');
       var t = document.getElementById('f-' + id);
       if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
     },

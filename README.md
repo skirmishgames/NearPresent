@@ -10,7 +10,7 @@ It has seven sections:
 - **Quick reference**: the turn sequence and rules, searchable.
 - **Rules index**: a keyword search that points you at the right page of the Core Book.
 - **Factions**: the war, both blocs, and every unit with its stats and abilities.
-- **About**: what the tool does, plus links to the official site, Patreon and where to buy the game.
+- **About**: what the tool does, plus links to the official site, Patreon, the launch video on YouTube and where to buy the game.
 
 ## What it checks
 
@@ -21,7 +21,7 @@ It has seven sections:
 
 ## Using it
 
-Open the published page, or download `dist/nearpresent-force-builder.html` and open it from disk. That single file works offline.
+Open the published page, or download `dist/nearpresent-force-builder.html` and open it from disk. That single file works offline, except for the faction art, which it loads from the live site.
 
 Forces save in your browser. You can also copy a force code (it starts with `NP1.`), share a link, export a JSON file, print the sheet, or copy the force as plain text. Use Undo in the toast if you remove something by mistake.
 
@@ -48,7 +48,7 @@ Everything lives in `data/`. `CONTRIBUTING.md` explains each file. Corrections a
 
 ## Not an official product
 
-This is a fan-made tool. NearPresent, its rules, names and artwork belong to their owners. The tool stores short summaries and numbers for quick reference. It does not reproduce the rulebook, and it is not a replacement for it. Check the printed card or book when in doubt. Faction emblems here are original simplified marks, not the official logos.
+This is a fan-made tool. NearPresent, its rules, names and artwork belong to Echelon Software. The faction art and miniature photos in `assets/art/` are Echelon Software's and are not covered by this repository's licence. The tool stores short summaries and numbers for quick reference. It does not reproduce the rulebook, and it is not a replacement for it. Check the printed card or book when in doubt. Faction emblems here are original simplified marks, not the official logos.
 
 ## Contact
 

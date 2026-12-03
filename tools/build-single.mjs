@@ -18,8 +18,10 @@ html = html.replace('<script src="data/intro.js"></script>', () => `<script>\n${
 html = html.replace('<script src="data/starters.js"></script>', () => `<script>\n${guard(read('data/starters.js'))}\n</script>`);
 html = html.replace('<script src="data/rules-index.js"></script>', () => `<script>\n${guard(read('data/rules-index.js'))}\n</script>`);
 html = html.replace('<script src="js/app.js"></script>', () => `<script>\n${guard(read('js/app.js'))}\n</script>`);
-// Inline images so the single file works offline.
-html = html.replace(/assets\/[\w\-\/]+\.(jpg|jpeg|png|webp|svg)/g, (p, ext) => {
+// Art is large, so the single file loads it from the live site instead of inlining it.
+html = html.replace(/assets\/art\//g, 'https://nearpresent.skirmishgames.app/assets/art/');
+// Inline the remaining images so the single file works offline.
+html = html.replace(/(?<![\w\/.])assets\/[\w\-\/]+\.(jpg|jpeg|png|webp|svg)/g, (p, ext) => {
   const mime = ext === 'svg' ? 'image/svg+xml' : ext === 'png' ? 'image/png' : ext === 'webp' ? 'image/webp' : 'image/jpeg';
   return `data:${mime};base64,` + readFileSync(join(root, p)).toString('base64');
 });
