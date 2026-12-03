@@ -161,7 +161,7 @@ window.NEARPRESENT_DATA = {
       ]
     },
     {
-      id: "anchorage-hound-cct", faction: "anchorage", set: "core", name: "Hound CCT", cost: 0, move: 10, cct: true, chassis: "hound",
+      id: "anchorage-hound-cct", thumb: "assets/art/units/anchorage-hound-cct-head.jpg", faction: "anchorage", set: "core", name: "Hound CCT", cost: 0, move: 10, cct: true, chassis: "hound",
       per: { points: 300, count: 1 },
       notes: "Assault CCT. Free of CP, one per 300 CP. Pick modules in the load-out.",
       abilities: [
@@ -212,7 +212,7 @@ window.NEARPRESENT_DATA = {
       ]
     },
     {
-      id: "hankou-zq44-cct", faction: "hankou", set: "core", name: "ZQ44 CCT", cost: 0, move: 10, cct: true, chassis: "zq44",
+      id: "hankou-zq44-cct", thumb: "assets/art/units/hankou-zq44-cct-head.jpg", faction: "hankou", set: "core", name: "ZQ44 CCT", cost: 0, move: 10, cct: true, chassis: "zq44",
       per: { points: 300, count: 2 },
       notes: "Light CCT. Free of CP, two per 300 CP. Pick modules in the load-out.",
       abilities: [

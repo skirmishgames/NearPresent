@@ -335,7 +335,8 @@
     if (u.cct && q) {
       for (var i = 0; i < q; i++) load += loadoutHtml(u, i, q);
     }
-    var thumb = u.portrait ? '<img class="unit-thumb" src="' + esc(u.portrait.replace(/\.jpg$/, '-head.jpg')) + '" alt="" loading="lazy" decoding="async">' :
+    var thumbSrc = u.thumb || (u.portrait ? u.portrait.replace(/\.jpg$/, '-head.jpg') : '');
+    var thumb = thumbSrc ? '<img class="unit-thumb" src="' + esc(thumbSrc) + '" alt="" loading="lazy" decoding="async">' :
       '<span class="unit-thumb unit-thumb-empty' + tone(u.faction) + '" aria-hidden="true">' + emblem(u.faction, 'emblem-sm') + '</span>';
     return '<div class="unit-row has-thumb' + (q ? ' in-team' : '') + '">' + thumb +
       '<div class="unit-main"><div class="unit-name">' + esc(u.name) + '</div>' +

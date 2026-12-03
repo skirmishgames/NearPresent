@@ -1378,7 +1378,7 @@ window.NEARPRESENT_DATA = {
       ]
     },
     {
-      id: "anchorage-hound-cct", faction: "anchorage", set: "core", name: "Hound CCT", cost: 0, move: 10, cct: true, chassis: "hound",
+      id: "anchorage-hound-cct", thumb: "https://nearpresent.skirmishgames.app/assets/art/units/anchorage-hound-cct-head.jpg", faction: "anchorage", set: "core", name: "Hound CCT", cost: 0, move: 10, cct: true, chassis: "hound",
       per: { points: 300, count: 1 },
       notes: "Assault CCT. Free of CP, one per 300 CP. Pick modules in the load-out.",
       abilities: [
@@ -1429,7 +1429,7 @@ window.NEARPRESENT_DATA = {
       ]
     },
     {
-      id: "hankou-zq44-cct", faction: "hankou", set: "core", name: "ZQ44 CCT", cost: 0, move: 10, cct: true, chassis: "zq44",
+      id: "hankou-zq44-cct", thumb: "https://nearpresent.skirmishgames.app/assets/art/units/hankou-zq44-cct-head.jpg", faction: "hankou", set: "core", name: "ZQ44 CCT", cost: 0, move: 10, cct: true, chassis: "zq44",
       per: { points: 300, count: 2 },
       notes: "Light CCT. Free of CP, two per 300 CP. Pick modules in the load-out.",
       abilities: [
@@ -2443,7 +2443,8 @@ window.NEARPRESENT_RULES_INDEX = {
     if (u.cct && q) {
       for (var i = 0; i < q; i++) load += loadoutHtml(u, i, q);
     }
-    var thumb = u.portrait ? '<img class="unit-thumb" src="' + esc(u.portrait.replace(/\.jpg$/, '-head.jpg')) + '" alt="" loading="lazy" decoding="async">' :
+    var thumbSrc = u.thumb || (u.portrait ? u.portrait.replace(/\.jpg$/, '-head.jpg') : '');
+    var thumb = thumbSrc ? '<img class="unit-thumb" src="' + esc(thumbSrc) + '" alt="" loading="lazy" decoding="async">' :
       '<span class="unit-thumb unit-thumb-empty' + tone(u.faction) + '" aria-hidden="true">' + emblem(u.faction, 'emblem-sm') + '</span>';
     return '<div class="unit-row has-thumb' + (q ? ' in-team' : '') + '">' + thumb +
       '<div class="unit-main"><div class="unit-name">' + esc(u.name) + '</div>' +
