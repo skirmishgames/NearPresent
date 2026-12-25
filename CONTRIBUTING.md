@@ -54,7 +54,7 @@ Then open http://localhost:8000. The offline file in `dist/` works either way.
 
 ## CCT chassis and modules (`chassis`, `modules`)
 
-A chassis has a base `move` and `slots`. A module names its `chassis`, the `slots` it can go in, a `move` modifier and its `text`. `extraBackpack` lets the backpack take a second module. `xxl` blocks Torso modules on the right side.
+A chassis has a base `move` and `slots`. A module names its `chassis`, the `slots` it can go in, a `move` modifier and its `text`. `extraBackpack` lets the backpack take a second module. `notIn` lists game types that ban the module. A game type's `cctAsAt` works out CCT numbers as if the force were that many CP. `tube` is the number of Launch Tube Munitions the module carries at no EP cost. Starter load-outs list them as `tube: [cardId, ...]`. `xxl` blocks Torso modules on the right side.
 
 ## Cards (`cards`)
 

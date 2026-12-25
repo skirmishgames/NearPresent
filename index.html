@@ -5,6 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>NearPresent Force Builder</title>
 <meta name="description" content="Force builder for NearPresent. Pick a contract, choose Anchorage or Hankou, build your team and CCT load-outs, and select Intervention cards, Munitions and Emplacements.">
+<link rel="canonical" href="https://nearpresent.skirmishgames.app/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="skirmishgames.app">
+<meta property="og:title" content="NearPresent Force Builder">
+<meta property="og:description" content="Unofficial fan force builder for NearPresent. Build your team, CCT load-outs, cards and Enabler Points.">
+<meta property="og:url" content="https://nearpresent.skirmishgames.app/">
+<meta property="og:image" content="https://nearpresent.skirmishgames.app/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="An Anchorage and a Hankou warfighter facing each other. Art by Echelon Software.">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/icons/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
@@ -12,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600&family=Saira+Stencil+One&display=swap">
-<link rel="stylesheet" href="css/style.css?v=4dec5a46">
+<link rel="stylesheet" href="css/style.css?v=cca85891">
 <script>
   // Match the device by default. Apply the saved choice before first paint so the page doesn't flash.
   (function () {
@@ -99,10 +110,7 @@
           <button type="button" role="tab" class="tab" id="tab-emplacement" data-action="card-tab" data-id="emplacement">Emplacements <span class="count" id="count-emplacement"></span></button>
         </div>
       </div>
-      <div class="hint-row">
-        <p id="card-hint" class="hint"></p>
-        <button type="button" class="btn small-btn" id="expand-all" data-action="expand-all">Expand all</button>
-      </div>
+      <p id="card-hint" class="hint"></p>
       <div id="card-list" class="card-grid"></div>
     </section>
   </div>
@@ -214,7 +222,7 @@
     <p class="ref-sub">A free, unofficial force builder for NearPresent, the close combat game of private military teams on storm-wrecked platforms.</p>
   </div>
   <div class="about-layout">
-  <figure class="about-art"><img src="assets/art/operator-800.jpg" srcset="assets/art/operator-800.jpg 800w, assets/art/operator-1200.jpg 1200w" sizes="(max-width: 900px) 100vw, 340px" alt="An Anchorage warfighter in a red-eyed night-vision helmet, NearPresent art" loading="lazy" decoding="async"><figcaption>Art: Echelon Software.</figcaption></figure>
+  <figure class="about-art"><img src="assets/art/operator-800.webp" srcset="assets/art/operator-800.webp 800w, assets/art/operator-1200.webp 1200w" sizes="(max-width: 900px) 100vw, 340px" alt="An Anchorage warfighter in a red-eyed night-vision helmet, NearPresent art" loading="lazy" decoding="async"><figcaption>Art: Echelon Software.</figcaption></figure>
   <div class="intro-stack">
     <section class="ref-card intro-card" id="about-tool">
       <header><h2>What it does</h2></header>
@@ -253,16 +261,18 @@
   <p id="footer-links"></p>
 </footer>
 
+<button type="button" class="to-top no-print" id="to-top" data-action="to-top" aria-label="Back to top" hidden>&uarr; Top</button>
+
 <div class="toast" id="toast" role="status" aria-live="polite" hidden>
   <span id="toast-msg"></span>
   <button type="button" class="toast-btn" id="toast-undo" data-action="undo" hidden>Undo</button>
 </div>
 
-<script src="data/data.js?v=a31086ab"></script>
+<script src="data/data.js?v=1174dd00"></script>
 <script src="data/reference.js?v=67d188ef"></script>
 <script src="data/intro.js?v=e351f813"></script>
-<script src="data/starters.js?v=91f059ee"></script>
-<script src="data/rules-index.js?v=018aa747"></script>
-<script src="js/app.js?v=4eeaabd2"></script>
+<script src="data/starters.js?v=3c8282d1"></script>
+<script src="data/rules-index.js?v=ee622748"></script>
+<script src="js/app.js?v=ed4c4134"></script>
 </body>
 </html>

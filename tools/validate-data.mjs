@@ -131,7 +131,7 @@ if (S) {
       if (!isInt(q, 1)) err(`${tag}: bad quantity for ${id}`);
       total += u.cost * q;
       if (u.cct) {
-        const cap = u.per.count * Math.floor(x.points / u.per.points);
+        const cap = u.per.count * Math.floor((mode.cctAsAt || x.points) / u.per.points);
         if (q > cap) err(`${tag}: ${u.name} x${q} is over the cap of ${cap} at ${x.points} CP`);
         const loads = (x.loadouts || {})[id] || [];
         if (loads.length !== q) err(`${tag}: ${u.name} needs ${q} load-out(s), has ${loads.length}`);
@@ -139,6 +139,13 @@ if (S) {
         for (const load of loads) {
           const hasUp = Object.values(load).flat().some((mid) => modById.get(mid)?.extraBackpack);
           for (const [slot, list] of Object.entries(load)) {
+            if (slot === 'tube') {
+              const size = Math.max(0, ...Object.values(load).flat().map((mid) => modById.get(mid)?.tube || 0));
+              if (!mode.ep) err(`${tag}: ${mode.name} has no Airspace, so no Launch Tube Munitions`);
+              if (list.length > size) err(`${tag}: Launch Tube holds ${size} Munition(s) at most`);
+              for (const cid of list) if (!(cardById.get(cid)?.attrs || []).includes('Launch Tube')) err(`${tag}: "${cid}" is not a Launch Tube Munition`);
+              continue;
+            }
             if (!ch.slots.some((s) => s.id === slot)) err(`${tag}: ${ch.name} has no slot "${slot}"`);
             const cap2 = slot === 'backpack' && hasUp ? 2 : 1;
             if (list.length > cap2) err(`${tag}: ${slot} holds ${cap2} module(s) at most`);
@@ -146,6 +153,7 @@ if (S) {
               const mod = modById.get(mid);
               if (!mod) { err(`${tag}: unknown module "${mid}"`); continue; }
               if (mod.chassis !== u.chassis) err(`${tag}: ${mod.name} does not fit ${ch.name}`);
+              else if ((mod.notIn || []).includes(x.mode)) err(`${tag}: ${mod.name} cannot be used in ${mode.name}`);
               else if (!mod.slots.includes(slot)) err(`${tag}: ${mod.name} cannot go in ${slot}`);
             }
           }

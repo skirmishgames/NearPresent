@@ -15,7 +15,7 @@
  * from the book or cards into this file.
  */
 window.NEARPRESENT_DATA = {
-  version: "2026-11-05",
+  version: "2026-12-25",
   pointsLabel: "CP",
   // Set this to your GitHub repo URL so the app can link to issues.
   repoUrl: "https://github.com/skirmishgames/NearPresent",
@@ -27,9 +27,9 @@ window.NEARPRESENT_DATA = {
   ],
   artCredit: "Art and miniature photos: Echelon Software.",
   pageArt: {
-    war: { sm: "assets/art/platform-800.jpg", lg: "assets/art/platform-1600.jpg", alt: "A team moving across a storm-wrecked platform at night, silhouettes with red visors", caption: "Contractors crossing a wrecked platform." },
-    sides: { sm: "assets/art/faction-marks-800.jpg", lg: "assets/art/faction-marks-1600.jpg", alt: "Official marks of Anchorage, Hankou, Theater INDOPAC and both Multifunction Response Teams", caption: "Official marks: Anchorage, Hankou, Theater INDOPAC and the two Multifunction Response Teams." },
-    starters: { sm: "assets/art/face-off-800.jpg", lg: "assets/art/face-off-1600.jpg", alt: "An Anchorage and a Hankou warfighter facing each other", caption: "" }
+    war: { sm: "assets/art/platform-800.webp", lg: "assets/art/platform-1600.webp", alt: "A team moving across a storm-wrecked platform at night, silhouettes with red visors", caption: "Contractors crossing a wrecked platform." },
+    sides: { sm: "assets/art/faction-marks-800.webp", lg: "assets/art/faction-marks-1600.webp", alt: "Official marks of Anchorage, Hankou, Theater INDOPAC and both Multifunction Response Teams", caption: "Official marks: Anchorage, Hankou, Theater INDOPAC and the two Multifunction Response Teams." },
+    starters: { sm: "assets/art/face-off-800.webp", lg: "assets/art/face-off-1600.webp", alt: "An Anchorage and a Hankou warfighter facing each other", caption: "" }
   },
 
   sets: [
@@ -45,6 +45,7 @@ window.NEARPRESENT_DATA = {
   //     noOffensive: true where Offensive munitions are banned (the defender)
   //   interventionLimit: size of the Intervention hand (unique cards)
   //   airspace:   false where Airspace phases are skipped
+  //   cctAsAt:    work out CCT numbers as if the force were this many CP
   modes: [
     {
       id: "assault",
@@ -72,8 +73,9 @@ window.NEARPRESENT_DATA = {
     },
     {
       id: "sublevel",
+      cctAsAt: 300,
       name: "Sublevel Clearance",
-      blurb: "Campaign interior fight on a 26 x 26 in. table. 200 CP each, no Munitions or Emplacements.",
+      blurb: "Campaign interior fight on a 26 x 26 in. table. 200 CP each plus CCT, no Munitions or Emplacements.",
       role: "both",
       presets: [{ points: 200, label: "Sublevel Clearance" }],
       defaultPoints: 200,
@@ -94,8 +96,8 @@ window.NEARPRESENT_DATA = {
       lore: "A joint venture between the Copland Group and Nabeshima Industries. Anchorage began as a marine construction company working in heavy weather and conflict-hit coastal areas, and became the US Navy's go-to contractor in the South China Sea. After the Paracletus storm formed, its Multi-Function Response Team Ember was forward deployed along the western edge of the storm wall. The standing directive is to stop Hankou from exploiting and recovering Colossus assets.",
       note: "One CCT per 300 CP. The Hound is a heavy Assault CCT.",
       emblem: "assets/factions/anchorage.svg",
-      art: { sm: "assets/art/anchorage-800.jpg", lg: "assets/art/anchorage-1600.jpg", alt: "Two Anchorage scouts in night-vision helmets with rifles, painted art" },
-      cctPhoto: { sm: "assets/art/anchorage-cct-800.jpg", lg: "assets/art/anchorage-cct-1600.jpg", alt: "Two Hound CCT miniatures on round bases", caption: "Hound CCT miniatures" }
+      art: { sm: "assets/art/anchorage-800.webp", lg: "assets/art/anchorage-1600.webp", alt: "Two Anchorage scouts in night-vision helmets with rifles, painted art" },
+      cctPhoto: { sm: "assets/art/anchorage-cct-800.webp", lg: "assets/art/anchorage-cct-1600.webp", alt: "Two Hound CCT miniatures on round bases", caption: "Hound CCT miniatures" }
     },
     {
       id: "hankou",
@@ -106,8 +108,8 @@ window.NEARPRESENT_DATA = {
       lore: "A Chinese defense and marine manufacturing company based in Wuhan, built on additive ShipPrinting for brown-water vessels and bases. After a clash between PNLAN Maritime Militia and Anchorage craft, Hankou opened a fishery enterprise across the contested waters, staffed with recently retired PNLAN Marines and special operations troops. Since the Colossus planetfall its activity has been openly hostile to USN and Anchorage assets.",
       note: "Two CCT per 300 CP. The ZQ44 is a fast, fragile Light CCT.",
       emblem: "assets/factions/hankou.svg",
-      art: { sm: "assets/art/hankou-800.jpg", lg: "assets/art/hankou-1600.jpg", alt: "Two Hankou warfighters in night-vision helmets, rifles raised, painted art" },
-      cctPhoto: { sm: "assets/art/hankou-cct-800.jpg", lg: "assets/art/hankou-cct-1600.jpg", alt: "Two ZQ44 CCT miniatures on round bases", caption: "ZQ44 CCT miniatures" }
+      art: { sm: "assets/art/hankou-800.webp", lg: "assets/art/hankou-1600.webp", alt: "Two Hankou warfighters in night-vision helmets, rifles raised, painted art" },
+      cctPhoto: { sm: "assets/art/hankou-cct-800.webp", lg: "assets/art/hankou-cct-1600.webp", alt: "Two ZQ44 CCT miniatures on round bases", caption: "ZQ44 CCT miniatures" }
     }
   ],
 
@@ -119,7 +121,7 @@ window.NEARPRESENT_DATA = {
   //   chassis    CCT only: which module table it uses
   units: [
     {
-      id: "anchorage-systems-operator", portrait: "assets/art/units/anchorage-systems-operator.jpg", faction: "anchorage", set: "core", name: "Systems Operator", cost: 50, move: 6,
+      id: "anchorage-systems-operator", portrait: "assets/art/units/anchorage-systems-operator.webp", faction: "anchorage", set: "core", name: "Systems Operator", cost: 50, move: 6,
       notes: "Calls Munitions, jams incoming ones, can launch an ISR UAS once per game.",
       abilities: [
         { name: "Cognitive Jammer" },
@@ -128,7 +130,7 @@ window.NEARPRESENT_DATA = {
       ]
     },
     {
-      id: "anchorage-scout", portrait: "assets/art/units/anchorage-scout.jpg", faction: "anchorage", set: "core", name: "Scout", cost: 20, move: 8,
+      id: "anchorage-scout", portrait: "assets/art/units/anchorage-scout.webp", faction: "anchorage", set: "core", name: "Scout", cost: 20, move: 8,
       notes: "Cheap core rifleman with Frag, For Effect and Breacher.",
       abilities: [
         { name: "Frag" },
@@ -146,7 +148,7 @@ window.NEARPRESENT_DATA = {
       ]
     },
     {
-      id: "anchorage-prime", portrait: "assets/art/units/anchorage-prime.jpg", faction: "anchorage", set: "core", name: "Prime", cost: 30, move: 8,
+      id: "anchorage-prime", portrait: "assets/art/units/anchorage-prime.webp", faction: "anchorage", set: "core", name: "Prime", cost: 30, move: 8,
       notes: "Veteran scout with a heavier attack and a bigger Breacher blast.",
       abilities: [
         { name: "Frag" },
@@ -155,7 +157,7 @@ window.NEARPRESENT_DATA = {
       ]
     },
     {
-      id: "anchorage-hound-cct", thumb: "assets/art/units/anchorage-hound-cct-head.jpg", faction: "anchorage", set: "core", name: "Hound CCT", cost: 0, move: 10, cct: true, chassis: "hound",
+      id: "anchorage-hound-cct", thumb: "assets/art/units/anchorage-hound-cct-head.webp", faction: "anchorage", set: "core", name: "Hound CCT", cost: 0, move: 10, cct: true, chassis: "hound",
       per: { points: 300, count: 1 },
       notes: "Assault CCT. Free of CP, one per 300 CP. Pick modules in the load-out.",
       abilities: [
@@ -164,7 +166,7 @@ window.NEARPRESENT_DATA = {
       ]
     },
     {
-      id: "hankou-team-leader", portrait: "assets/art/units/hankou-team-leader.jpg", faction: "hankou", set: "core", name: "Team Leader", cost: 40, move: 8,
+      id: "hankou-team-leader", portrait: "assets/art/units/hankou-team-leader.webp", faction: "hankou", set: "core", name: "Team Leader", cost: 40, move: 8,
       notes: "Leader with Pusher, Frag and an ISR UAS once per game.",
       abilities: [
         { name: "Frag" },
@@ -174,7 +176,7 @@ window.NEARPRESENT_DATA = {
       ]
     },
     {
-      id: "hankou-rifleman", portrait: "assets/art/units/hankou-rifleman.jpg", faction: "hankou", set: "core", name: "Rifleman", cost: 20, move: 8,
+      id: "hankou-rifleman", portrait: "assets/art/units/hankou-rifleman.webp", faction: "hankou", set: "core", name: "Rifleman", cost: 20, move: 8,
       notes: "Cheap core rifleman with Frag, Breacher and Laser Detector.",
       abilities: [
         { name: "Frag" },
@@ -183,7 +185,7 @@ window.NEARPRESENT_DATA = {
       ]
     },
     {
-      id: "hankou-automatic-rifleman", portrait: "assets/art/units/hankou-automatic-rifleman.jpg", faction: "hankou", set: "core", name: "Automatic Rifleman", cost: 40, move: 8,
+      id: "hankou-automatic-rifleman", portrait: "assets/art/units/hankou-automatic-rifleman.webp", faction: "hankou", set: "core", name: "Automatic Rifleman", cost: 40, move: 8,
       notes: "Suppressing fire across a point, at the cost of extra ACT chits.",
       abilities: [
         { name: "Suppressing Fire" },
@@ -193,7 +195,7 @@ window.NEARPRESENT_DATA = {
       ]
     },
     {
-      id: "hankou-pioneer", portrait: "assets/art/units/hankou-pioneer.jpg", faction: "hankou", set: "core", name: "Pioneer", cost: 30, move: 9,
+      id: "hankou-pioneer", portrait: "assets/art/units/hankou-pioneer.webp", faction: "hankou", set: "core", name: "Pioneer", cost: 30, move: 9,
       notes: "Marksman. Two Base of Fire activations and a long-range Finishing shot.",
       abilities: [
         { name: "Marksman" },
@@ -202,7 +204,7 @@ window.NEARPRESENT_DATA = {
       ]
     },
     {
-      id: "hankou-zq44-cct", thumb: "assets/art/units/hankou-zq44-cct-head.jpg", faction: "hankou", set: "core", name: "ZQ44 CCT", cost: 0, move: 10, cct: true, chassis: "zq44",
+      id: "hankou-zq44-cct", thumb: "assets/art/units/hankou-zq44-cct-head.webp", faction: "hankou", set: "core", name: "ZQ44 CCT", cost: 0, move: 10, cct: true, chassis: "zq44",
       per: { points: 300, count: 2 },
       notes: "Light CCT. Free of CP, two per 300 CP. Pick modules in the load-out.",
       abilities: [
@@ -244,14 +246,15 @@ window.NEARPRESENT_DATA = {
 
   // CCT modules. `slots` lists where the module can be fitted, `move` is the change
   // to movement range. `xxl` limits Torso modules to the left side only. `extraBackpack`
-  // allows a second Backpack module.
+  // allows a second Backpack module. `notIn` lists game types that ban the module. `tube` is how many Launch Tube Munitions
+  // the module carries at no EP cost.
   modules: [
     // Anchorage Hound
     { id: "m134", chassis: "hound", name: "M134 Minigun", slots: ["torsoLeft", "torsoRight"], move: -1, text: "Mounted machine gun that sprays a point." },
     { id: "maaws", chassis: "hound", name: "MAAWS [AP]", slots: ["torsoLeft", "torsoRight"], move: -1, text: "Shoulder-fired rocket with limited ammo. Blasts a point or breaks a wall." },
     { id: "mk19", chassis: "hound", name: "MK19 Grenade Launcher", slots: ["torsoLeft", "torsoRight"], move: -1, text: "Grenade launcher. Blasts a point or breaks a wall. Ground targets only." },
     { id: "gpmg", chassis: "hound", name: "GPMG", slots: ["backpack"], move: -1, xxl: true, text: "Mounted machine gun. XXL: Torso modules left side only." },
-    { id: "launch-tube", chassis: "hound", name: "Launch Tube", slots: ["backpack"], move: -1, text: "Carries Launch Tube Munitions that do not cost EP. Its movement penalty goes away once they are used." },
+    { id: "launch-tube", chassis: "hound", name: "Launch Tube", slots: ["backpack"], move: -1, tube: 3, text: "Carries Launch Tube Munitions that do not cost EP. Its movement penalty goes away once they are used." },
     { id: "autocannon", chassis: "hound", name: "20mm Auto Cannon", slots: ["backpack"], move: -2, xxl: true, text: "Anti-tank cannon. XXL: Torso modules left side only." },
     { id: "cram", chassis: "hound", name: "Ablative C-RAM", slots: ["backpack"], move: -2, text: "Point defence against UAS Munitions attacking the Target Area." },
     { id: "up-armor", chassis: "hound", name: "Up-Armor", slots: ["backpack"], move: -2, extraBackpack: true, text: "Better saves against rear and top hits. Allows a second Backpack module." },
@@ -262,7 +265,7 @@ window.NEARPRESENT_DATA = {
     { id: "flux-warhead", chassis: "zq44", name: "Flux Warhead", slots: ["backpack"], move: -1, text: "One-use pulse against nearby CCT and an incoming Munition." },
     { id: "coop", chassis: "zq44", name: "Cooperative Engagement Pkg", slots: ["backpack"], move: -2, text: "Boosts friendly attacks against units in this CCT's sector of fire." },
     { id: "rotary", chassis: "zq44", name: "CS/LM5 Rotary Gun", slots: ["armRight"], move: -1, text: "Mounted rotary gun." },
-    { id: "recoilless", chassis: "zq44", name: "Dual DZJ-08 Recoilless Rifle", slots: ["armRight"], move: -1, text: "Twin anti-tank rockets with limited uses." },
+    { id: "recoilless", chassis: "zq44", name: "Dual DZJ-08 Recoilless Rifle", slots: ["armRight"], move: -1, notIn: ["sublevel"], text: "Twin anti-tank rockets with limited uses." },
     { id: "ancile-h", chassis: "zq44", name: "Composite Shield", slots: ["armLeft", "armRight"], move: -1, text: "Shield that improves saves and can blunt one attack." }
   ],
 

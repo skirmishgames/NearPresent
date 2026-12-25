@@ -93,7 +93,7 @@ window.NEARPRESENT_RULES_INDEX = {
     { term: "Target Area", aliases: ["table", "board", "terrain"], note: "42 x 26 in. battlespace.", refs: [{ book: "core", pages: "62-63, 64-65" }] },
     { term: "Setup", aliases: ["deployment", "assault", "defense"], note: "300 CP each, EP for Emplacements and Munitions.", refs: [{ book: "core", pages: "64-65" }] },
     { term: "Campaign", aliases: ["Pulse", "MCP", "Marine Contingency Platform"], note: "Three platforms, six Pulses.", refs: [{ book: "core", pages: "70-71" }] },
-    { term: "Rapid Dragon Reserves", aliases: ["reserves", "magazine"], note: "1000 EP of Munitions for a campaign.", refs: [{ book: "core", pages: "70-71" }] },
+    { term: "Rapid Dragon Reserves", aliases: ["reserves", "magazine"], note: "Limited Munitions stock for a campaign.", refs: [{ book: "core", pages: "70-71" }] },
     { term: "Seizure", aliases: ["stand-off strike", "spearhead pulse"], note: "Pulse types.", refs: [{ book: "core", pages: "70-71" }] },
     { term: "Sublevel Clearance", aliases: ["sublevel"], note: "26 x 26 in. interior fight, 200 CP.", refs: [{ book: "core", pages: "70-71" }] },
 

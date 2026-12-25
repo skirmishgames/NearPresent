@@ -81,7 +81,7 @@
 
   function cctCap(s, u) {
     if (!u.per) return Infinity;
-    return u.per.count * Math.floor(s.points / u.per.points);
+    return u.per.count * Math.floor((modeOf(s).cctAsAt || s.points) / u.per.points);
   }
   function epPool(s) { return modeOf(s).ep || null; }
   function epAllowed(c, s) {
@@ -130,15 +130,24 @@
   function loadoutModules(load) {
     var out = [];
     Object.keys(load || {}).forEach(function (slot) {
+      if (slot === 'tube') return; // Munitions carried in a Launch Tube, not a module slot
       (load[slot] || []).forEach(function (id) { if (MODULES[id]) out.push({ slot: slot, m: MODULES[id] }); });
     });
     return out;
+  }
+  function tubeSize(load) { return Math.max.apply(null, [0].concat(loadoutModules(load).map(function (x) { return x.m.tube || 0; }))); }
+  function tubeMunitions() { return D.cards.filter(function (c) { return c.type === 'munition' && (c.attrs || []).indexOf('Launch Tube') !== -1; }); }
+  function tubeLabel(load) {
+    var n = {};
+    (load.tube || []).forEach(function (id) { if (CARDS[id]) n[id] = (n[id] || 0) + 1; });
+    return Object.keys(n).map(function (id) { return n[id] + 'x ' + CARDS[id].name; }).join(', ');
   }
   function loadoutMove(ch, load) {
     var base = CHASSIS[ch] ? CHASSIS[ch].move : 0;
     return Math.max(0, base + sum(loadoutModules(load), function (x) { return x.m.move || 0; }));
   }
-  function loadoutProblems(ch, load) {
+  function bannedIn(m, mode) { return (m.notIn || []).indexOf(mode) !== -1; }
+  function loadoutProblems(ch, load, mode) {
     var c = CHASSIS[ch];
     var probs = [];
     if (!c) return probs;
@@ -152,6 +161,7 @@
       if (n > cap) probs.push(slotName(c, sl) + ' holds ' + cap + (cap === 1 ? ' module' : ' modules') + ' at most');
     });
     mods.forEach(function (x) {
+      if (bannedIn(x.m, mode)) probs.push(x.m.name + ' cannot be used in ' + MODES[mode].name + ' (Core Book pp. 70-71)');
       if (x.m.chassis !== ch) probs.push(x.m.name + ' does not fit this chassis');
       else if (x.m.slots.indexOf(x.slot) === -1) probs.push(x.m.name + ' cannot go in ' + slotName(c, x.slot).toLowerCase());
     });
@@ -165,10 +175,12 @@
   function loadoutLabel(ch, load) {
     var c = CHASSIS[ch];
     if (!c) return '';
-    return c.slots.map(function (sl) {
+    var parts = c.slots.map(function (sl) {
       var names = (load[sl.id] || []).filter(function (id) { return MODULES[id]; }).map(function (id) { return MODULES[id].name; });
       return names.length ? sl.name + ': ' + names.join(' + ') : '';
-    }).filter(Boolean).join('; ');
+    });
+    if (tubeSize(load) && tubeLabel(load)) parts.push('Tube (no EP): ' + tubeLabel(load));
+    return parts.filter(Boolean).join('; ');
   }
 
   function issues(s) {
@@ -179,10 +191,12 @@
     if (used > s.points) list.push({ level: 'error', text: 'Ground force is over by ' + (used - s.points) + ' ' + PL + '.' });
     unitsAvailable(s).filter(function (u) { return u.cct; }).forEach(function (u) {
       var q = qty(s, u.id), cap = cctCap(s, u);
-      if (q > cap) list.push({ level: 'error', text: u.name + ': ' + u.per.count + ' per ' + u.per.points + ' ' + PL + '. A ' + s.points + ' ' + PL + ' force allows ' + cap + '; you have ' + q + '.' });
+      if (q > cap) list.push({ level: 'error', text: u.name + ': ' + (modeOf(s).cctAsAt ? modeOf(s).name : 'a ' + s.points + ' ' + PL + ' force') + ' allows ' + cap + '; you have ' + q + '.' });
       for (var i = 0; i < q; i++) {
         var load = loadoutFor(s, u.id, i);
-        loadoutProblems(u.chassis, load).forEach(function (p) { list.push({ level: 'error', text: u.name + (q > 1 ? ' ' + (i + 1) : '') + ': ' + p + '.' }); });
+        loadoutProblems(u.chassis, load, s.mode).forEach(function (p) { list.push({ level: 'error', text: u.name + (q > 1 ? ' ' + (i + 1) : '') + ': ' + p + '.' }); });
+        var room = epPool(s) ? tubeSize(load) - (load.tube || []).length : 0;
+        if (room > 0) list.push({ level: 'info', text: u.name + (q > 1 ? ' ' + (i + 1) : '') + ': choose ' + room + ' more Launch Tube ' + (room === 1 ? 'Munition.' : 'Munitions.') });
         if (!loadoutModules(load).length) list.push({ level: 'info', text: u.name + (q > 1 ? ' ' + (i + 1) : '') + ' has no modules yet.' });
       }
     });
@@ -235,6 +249,11 @@
             ids = ids.filter(function (mid) { return MODULES[mid] && MODULES[mid].chassis === u.chassis && MODULES[mid].slots.indexOf(sl.id) !== -1; }).slice(0, 2);
             if (ids.length) out[sl.id] = ids;
           });
+          if (modeOf(s).ep && tubeSize(out) && Array.isArray(src.tube)) {
+            var allowedTube = index(tubeMunitions());
+            var tube = src.tube.filter(function (cid) { return allowedTube[cid]; }).slice(0, tubeSize(out));
+            if (tube.length) out.tube = tube;
+          }
           s.loadouts[id].push(out);
         }
       });
@@ -257,8 +276,7 @@
     starterMode: 'all',
     ruleBook: 'all',
     undo: null,
-    pendingDelete: null,
-    openCards: {}
+    pendingDelete: null
   };
 
   // ---------- rendering ----------
@@ -327,7 +345,7 @@
     var blocked = false;
     if (u.cct) {
       var cap = cctCap(state, u);
-      rule.push(u.per.count + ' per ' + u.per.points + ' ' + PL + ' (' + cap + ' allowed now)');
+      rule.push(modeOf(state).cctAsAt ? cap + ' allowed in ' + modeOf(state).name : u.per.count + ' per ' + u.per.points + ' ' + PL + ' (' + cap + ' allowed now)');
       blocked = q >= cap;
     }
     var costHtml = u.cct ? '<span>No CP</span>' : '<span>' + u.cost + ' ' + PL + '</span>';
@@ -335,7 +353,7 @@
     if (u.cct && q) {
       for (var i = 0; i < q; i++) load += loadoutHtml(u, i, q);
     }
-    var thumbSrc = u.thumb || (u.portrait ? u.portrait.replace(/\.jpg$/, '-head.jpg') : '');
+    var thumbSrc = u.thumb || (u.portrait ? u.portrait.replace(/\.webp$/, '-head.webp') : '');
     var thumb = thumbSrc ? '<img class="unit-thumb" src="' + esc(thumbSrc) + '" alt="" loading="lazy" decoding="async">' :
       '<span class="unit-thumb unit-thumb-empty' + tone(u.faction) + '" aria-hidden="true">' + emblem(u.faction, 'emblem-sm') + '</span>';
     return '<div class="unit-row has-thumb' + (q ? ' in-team' : '') + '">' + thumb +
@@ -347,7 +365,7 @@
       '<div class="stepper" role="group" aria-label="' + esc(u.name) + ' quantity">' +
       '<button type="button" data-action="unit-dec" data-id="' + esc(u.id) + '" aria-label="Remove one ' + esc(u.name) + '"' + (q ? '' : ' disabled') + '>−</button>' +
       '<span class="qty">' + q + '</span>' +
-      '<button type="button" data-action="unit-inc" data-id="' + esc(u.id) + '" aria-label="Add one ' + esc(u.name) + '"' + (blocked || q >= 99 ? ' disabled title="' + esc(blocked ? 'CCT limit reached for ' + state.points + ' ' + PL : 'Limit reached') + '"' : '') + '>+</button>' +
+      '<button type="button" data-action="unit-inc" data-id="' + esc(u.id) + '" aria-label="Add one ' + esc(u.name) + '"' + (blocked || q >= 99 ? ' disabled title="' + esc(blocked ? 'CCT limit reached' : 'Limit reached') + '"' : '') + '>+</button>' +
       '</div>' + load + '</div>';
   }
 
@@ -355,7 +373,7 @@
     var ch = CHASSIS[u.chassis];
     var load = loadoutFor(state, u.id, i);
     var mods = D.modules.filter(function (m) { return m.chassis === u.chassis; });
-    var probs = loadoutProblems(u.chassis, load);
+    var probs = loadoutProblems(u.chassis, load, state.mode);
     var canDouble = mods.some(function (m) { return m.extraBackpack; });
     var selects = ch.slots.map(function (sl) {
       var picks = (load[sl.id] || []).slice();
@@ -374,20 +392,34 @@
           if (otherHasUp) return !m.extraBackpack;
           return k === 0 || !!m.extraBackpack;
         });
+        var hasXxl = loadoutModules(load).some(function (x) { return x.m.xxl; });
         var emptyLabel = (k === 1 && !otherHasUp && !(cur && MODULES[cur] && MODULES[cur].extraBackpack)) ? 'Empty (needs Up-Armor)' : 'Empty';
         out += '<label class="slot-pick"><span class="slot-name">' + esc(sl.name) + (boxes > 1 ? ' ' + (k + 1) : '') + '</span>' +
           '<select data-loadout="' + esc(u.id) + '|' + i + '|' + esc(sl.id) + '|' + k + '" aria-label="' + esc(u.name + ' ' + (i + 1) + ' ' + sl.name + (boxes > 1 ? ' ' + (k + 1) : '')) + '">' +
           '<option value="">' + emptyLabel + '</option>' +
           options.map(function (m) {
-            return '<option value="' + esc(m.id) + '"' + (m.id === cur ? ' selected' : '') + '>' + esc(m.name) + (m.move ? ' (' + (m.move > 0 ? '+' : '') + m.move + '")' : '') + '</option>';
+            var why = '';
+            if (m.id !== cur && bannedIn(m, state.mode)) why = 'not in this game type';
+            else if (m.id !== cur && sl.id === 'torsoRight' && hasXxl) why = 'blocked by XXL';
+            else if (m.id !== cur && m.xxl && (load.torsoRight || []).length) why = 'clear Torso right first';
+            return '<option value="' + esc(m.id) + '"' + (m.id === cur ? ' selected' : '') + (why ? ' disabled' : '') + '>' + esc(m.name) + (m.move ? ' (' + (m.move > 0 ? '+' : '') + m.move + '")' : '') + (why ? ' - ' + why : '') + '</option>';
           }).join('') + '</select></label>';
       }
       return out;
     }).join('');
+    var tubeHtml = '';
+    for (var t = 0; epPool(state) && t < tubeSize(load); t++) {
+      var held = (load.tube || [])[t] || '';
+      tubeHtml += '<label class="slot-pick"><span class="slot-name">Launch Tube ' + (t + 1) + ' (no EP)</span>' +
+        '<select data-loadout="' + esc(u.id) + '|' + i + '|tube|' + t + '" aria-label="' + esc(u.name + ' ' + (i + 1) + ' Launch Tube ' + (t + 1)) + '">' +
+        '<option value="">Empty</option>' +
+        tubeMunitions().map(function (c) { return '<option value="' + esc(c.id) + '"' + (c.id === held ? ' selected' : '') + '>' + esc(c.name) + '</option>'; }).join('') +
+        '</select></label>';
+    }
     var curMods = loadoutModules(load);
     return '<div class="unit-opts loadout"><div class="loadout-head"><b>' + esc(u.name) + (total > 1 ? ' ' + (i + 1) : '') + ' load-out</b>' +
       '<span class="mono">Move ' + loadoutMove(u.chassis, load) + '"</span></div>' +
-      '<div class="slot-grid">' + selects + '</div>' +
+      '<div class="slot-grid">' + selects + tubeHtml + '</div>' +
       (curMods.length ? '<ul class="mod-notes">' + curMods.map(function (x) { return '<li><b>' + esc(x.m.name) + '.</b> ' + esc(x.m.text) + '</li>'; }).join('') + '</ul>' : '') +
       (probs.length ? '<p class="mod-problem">' + esc(probs.join('. ')) + '.</p>' : '') +
       '</div>';
@@ -429,21 +461,7 @@
       return ep && ep.allow.indexOf(type) !== -1;
     });
     $('#card-list').innerHTML = list.map(function (c) { return cardHtml(c); }).join('') || '<div class="empty">No cards for this game type.</div>';
-    syncExpandAll();
   }
-
-  function visibleCardIds() {
-    return Array.prototype.map.call(document.querySelectorAll('#card-list [data-action="card-text"]'), function (el) { return el.getAttribute('data-id'); });
-  }
-  function syncExpandAll() {
-    var ids = visibleCardIds();
-    var btn = $('#expand-all');
-    btn.hidden = !ids.length;
-    var allOpen = ids.length && ids.every(function (id) { return ui.openCards[id]; });
-    btn.textContent = allOpen ? 'Collapse all' : 'Expand all';
-  }
-
-  function cardTextHtml() { return ''; }
 
   function cardHtml(c) {
     var q = cardQty(state, c.id);
@@ -459,11 +477,10 @@
         '<button type="button" data-action="card-inc" data-id="' + esc(c.id) + '" aria-label="Add one ' + esc(c.name) + '"' + (no || q >= (MAXC[c.type] || 1) ? ' disabled' : '') + '>+</button></div>';
     }
     var tag = c.type === 'intervention' ? ((c.roles || []).length ? c.roles[0] === 'assault' ? 'Assaulting force only' : 'Defending force only' : '') : (c.ep + ' EP' + (c.attrs && c.attrs.length ? ' · ' + c.attrs.join(', ') : ''));
-    return '<div class="game-card' + (q ? ' picked' : '') + (ui.openCards[c.id] ? ' text-open' : '') + '">' +
+    return '<div class="game-card' + (q ? ' picked' : '') + '">' +
       '<div class="card-type"><span>' + esc(CARD_TYPES[c.type] || c.type) + '</span><span>' + esc(c.type === 'intervention' ? '' : c.ep + ' EP') + '</span></div>' +
       '<div class="card-name">' + esc(c.name) + '</div>' +
       (c.notes ? '<div class="card-notes">' + esc(c.notes) + '</div>' : '') +
-      cardTextHtml(c) +
       '<div class="card-foot"><span class="count only">' + esc(c.type === 'intervention' ? tag : (c.attrs || []).join(' · ')) + '</span>' + control + '</div>' +
       '</div>';
   }
@@ -579,6 +596,8 @@
   function renderFooter() {
     var links = [];
     links.push('<a href="mailto:skirmishgames.app@gmail.com">Contact: skirmishgames.app@gmail.com</a>');
+    links.push('<a href="https://skirmishgames.app/" rel="noopener">More tools at skirmishgames.app</a>');
+    links.push('<a href="https://buymeacoffee.com/skirmishgames" target="_blank" rel="noopener">Buy me a coffee</a>');
     links.push('Data version ' + esc(D.version || ''));
     $('#footer-links').innerHTML = links.join(' · ');
   }
@@ -1085,16 +1104,6 @@
       var t = $('#step-faction');
       if (t) t.scrollIntoView({ block: 'start' });
     },
-    'card-text': function (id) {
-      if (ui.openCards[id]) delete ui.openCards[id]; else ui.openCards[id] = true;
-      renderCards();
-    },
-    'expand-all': function () {
-      var shown = visibleCardIds().map(function (id) { return CARDS[id]; });
-      var allOpen = shown.every(function (c) { return ui.openCards[c.id]; });
-      shown.forEach(function (c) { if (allOpen) delete ui.openCards[c.id]; else ui.openCards[c.id] = true; });
-      renderCards();
-    },
     'card-toggle': function (id) {
       var c = CARDS[id];
       if (!c || c.type !== 'intervention') return;
@@ -1178,6 +1187,7 @@
       toast(THEME_LABELS[next] + '.');
     },
     'jump-summary': function () { $('#summary').scrollIntoView({ behavior: 'smooth', block: 'start' }); },
+    'to-top': function () { window.scrollTo({ top: 0, behavior: 'smooth' }); },
     'undo': function () {
       if (!ui.undo) return;
       state = ui.undo;
@@ -1206,6 +1216,7 @@
     if (t.value) cur[k] = t.value; else cur.splice(k, 1);
     cur = cur.filter(Boolean);
     if (cur.length) arr[i][slot] = cur; else delete arr[i][slot];
+    if (!tubeSize(arr[i])) delete arr[i].tube;
     render();
   });
 
@@ -1270,6 +1281,11 @@
   renderFooter();
   renderSaved();
   render();
+
+  var topBtn = $('#to-top');
+  function syncTop() { topBtn.hidden = window.scrollY < 900; }
+  window.addEventListener('scroll', syncTop, { passive: true });
+  syncTop();
 
   // Small API for tests and the console.
   window.NearPresent = {
